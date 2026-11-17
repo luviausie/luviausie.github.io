@@ -68,6 +68,15 @@ dialog h3{margin:0 0 12px}
 dialog label{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
 dialog input{display:block;width:100%;margin-top:4px}
 dialog menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin:14px 0 0}
+.sgf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px}
+.sgf label{font:11px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.sgf input,.sgf select{display:block;width:100%;margin-top:4px;font-family:var(--mono)}
+.sgres{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;background:var(--card);padding:14px 16px;margin-top:14px}
+.sgres .v{font:700 26px var(--mono);color:var(--c)}
+.ck{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.ck td,.ck th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ck th{font:11px var(--mono);color:var(--muted);letter-spacing:.06em}
+.ck td.c{text-align:center;font-weight:700;width:70px}
 .foot{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
 </style>
 </head>
@@ -98,6 +107,7 @@ dialog menu{display:flex;justify-content:flex-end;gap:8px;padding:0;margin:14px 
   <button data-tab="live" class="on">Live</button>
   <button data-tab="hist">Riwayat</button>
   <button data-tab="daily">Ringkasan harian</button>
+  <button data-tab="signal">Cek Sinyal</button>
 </div>
 
 <div id="filterBox">
@@ -433,11 +443,91 @@ function renderDaily(){
   }).join("")||'<div class="empty">Belum ada data harian.</div>';
 }
 function render(){
-  $("#filterBox").style.display=tab==="daily"?"none":"";
-  if(tab==="live") renderLive(); else if(tab==="hist") renderHist(); else renderDaily();
+  $("#filterBox").style.display=tab==="daily"||tab==="signal"?"none":"";
+  if(tab==="live") renderLive(); else if(tab==="hist") renderHist(); else if(tab==="signal") renderSignal(); else renderDaily();
 }
 let rT=null;
-function schedule(){if(!rT) rT=setTimeout(()=>{rT=null;if(tab!=="hist") render()},800)}
+function schedule(){if(!rT) rT=setTimeout(()=>{rT=null;if(tab==="live"||tab==="daily") render()},800)}
+
+/* ---------- signal checker ---------- */
+// Long : Harga > EMA20 > EMA50 > EMA200 dan RSI 30–70
+// Short: EMA200 > EMA50 > EMA20 > Harga dan RSI 30–70
+const SG=Object.assign({coin:"BTC",tf:"1h",closed:true,price:"",e20:"",e50:"",e200:"",rsi:"",src:""},load("wt_signal",{}));
+const saveSG=()=>save("wt_signal",SG);
+function emaLast(c,n){if(c.length<n) return NaN;let e=c.slice(0,n).reduce((a,b)=>a+b,0)/n;const k=2/(n+1);for(let i=n;i<c.length;i++) e=c[i]*k+e*(1-k);return e}
+function rsiLast(c,n=14){
+  if(c.length<=n) return NaN; let g=0,l=0;
+  for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d} g/=n;l/=n;
+  for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}
+  return l===0?100:100-100/(1+g/l);
+}
+async function fetchKlines(sym,tf){
+  for(const h of ["https://api.binance.com","https://data-api.binance.vision"]){
+    try{
+      const ctrl=new AbortController(); setTimeout(()=>ctrl.abort(),8000);
+      const r=await fetch(`${h}/api/v3/klines?symbol=${sym}&interval=${tf}&limit=1000`,{signal:ctrl.signal});
+      if(!r.ok) continue; const j=await r.json(); if(Array.isArray(j)&&j.length) return j;
+    }catch(e){}
+  }
+  throw new Error("gagal");
+}
+const r2=x=>+x.toPrecision(8);
+async function sgFetch(){
+  const msg=$("#sgMsg"); msg.textContent="Mengambil data Binance…"; msg.className="sm";
+  try{
+    const k=await fetchKlines(SG.coin+"USDT",SG.tf);
+    const rows=SG.closed?k.slice(0,-1):k, c=rows.map(x=>+x[4]);
+    if(c.length<210) throw new Error("data kurang");
+    Object.assign(SG,{price:r2(c[c.length-1]),e20:r2(emaLast(c,20)),e50:r2(emaLast(c,50)),e200:r2(emaLast(c,200)),rsi:+rsiLast(c).toFixed(1),
+      src:`Binance Spot ${SG.coin}USDT · ${SG.tf} · ${SG.closed?"candle tertutup":"termasuk candle berjalan"} · ${wib(Date.now())} WIB`});
+    saveSG(); renderSignal();
+  }catch(e){msg.textContent=`Gagal mengambil ${SG.coin}USDT dari Binance. Cek nama coin, atau isi angka manual.`;msg.className="sm down"}
+}
+function sgEval(){
+  const p=+SG.price,a=+SG.e20,b=+SG.e50,c=+SG.e200,r=+SG.rsi;
+  const has=v=>v!==""&&v!=null&&isFinite(+v);
+  const ok=[SG.price,SG.e20,SG.e50,SG.e200].every(v=>has(v)&&+v>0)&&has(SG.rsi);
+  if(!ok) return {ok:false};
+  const rs=r>=30&&r<=70;
+  const L=[p>a,a>b,b>c,rs], Sh=[p<a,a<b,b<c,rs];
+  const sig=L.every(Boolean)?"LONG":Sh.every(Boolean)?"SHORT":"NONE";
+  const why=sig==="LONG"?"Semua EMA tersusun naik dan RSI dalam rentang.":sig==="SHORT"?"Semua EMA tersusun turun dan RSI dalam rentang.":!rs?"RSI di luar 30–70 (jenuh beli/jual) — tunggu.":"EMA belum tersusun searah — tunggu.";
+  return {ok:true,sig,why,L,Sh};
+}
+function sgResult(){
+  const R=sgEval(), el=$("#sgRes"); if(!el) return;
+  if(!R.ok){el.innerHTML=`<div class="sgres" style="--c:var(--line)"><div class="v muted">—</div><div class="note">Isi Harga, EMA 20/50/200 dan RSI, atau tekan "Ambil dari Binance".</div></div>`;return}
+  const col=R.sig==="LONG"?"var(--green)":R.sig==="SHORT"?"var(--red)":"var(--muted)";
+  const mk=b=>b?'<span class="up">✓</span>':'<span class="down">✗</span>';
+  const names=["Harga vs EMA 20","EMA 20 vs EMA 50","EMA 50 vs EMA 200","RSI 30–70"];
+  el.innerHTML=`<div class="sgres" style="--c:${col}"><div class="lbl">Sinyal ${esc(SG.coin)} · ${esc(SG.tf)}</div>
+<div class="v">${R.sig==="NONE"?"TIDAK ADA SINYAL":R.sig}</div><div class="note">${R.why}</div>
+<table class="ck"><tr><th>KONDISI</th><th>LONG</th><th>SHORT</th></tr>
+${names.map((n,i)=>`<tr><td>${n}</td><td class="c">${mk(R.L[i])}</td><td class="c">${mk(R.Sh[i])}</td></tr>`).join("")}</table>
+<div class="sm" style="margin-top:10px">Long: Harga &gt; EMA20 &gt; EMA50 &gt; EMA200 · Short: EMA200 &gt; EMA50 &gt; EMA20 &gt; Harga · keduanya RSI 30–70</div></div>`;
+}
+function renderSignal(){
+  const opts=COINS.map(c=>`<option>${esc(c)}</option>`).join("");
+  const tfs=["15m","1h","4h","1d"].map(t=>`<option${t===SG.tf?" selected":""}>${t}</option>`).join("");
+  const num=(k,l)=>`<label>${l}<input data-k="${k}" type="number" step="any" inputmode="decimal" value="${esc(SG[k])}"></label>`;
+  $("#view").innerHTML=`<section class="box"><div class="bh"><span># cek-sinyal-entry</span><span>EMA 20/50/200 + RSI</span></div><div class="bd">
+<div class="sgf">
+<label>Coin<input id="sgCoin" list="sgList" value="${esc(SG.coin)}" autocomplete="off"><datalist id="sgList">${opts}</datalist></label>
+<label>Timeframe<select id="sgTf">${tfs}</select></label></div>
+<label class="chk" style="margin-top:12px"><input type="checkbox" id="sgClosed"${SG.closed?" checked":""}> Pakai candle tertutup saja</label>
+<div class="tools" style="margin-top:0"><button id="sgGo">📥 Ambil dari Binance</button></div>
+<div id="sgMsg" class="sm">${esc(SG.src||"Angka bisa diambil otomatis atau diisi manual dari chart Anda.")}</div>
+<div class="sgf" style="margin-top:14px">${num("price","Harga")}${num("e20","EMA 20")}${num("e50","EMA 50")}${num("e200","EMA 200")}${num("rsi","RSI (14)")}</div>
+<div id="sgRes"></div>
+<div class="sm" style="margin-top:12px">Ini hanya filter tren. Tetap tunggu konfirmasi candle engulfing dan pasang stop sebelum entry.</div>
+</div></section>`;
+  $("#sgCoin").onchange=e=>{SG.coin=e.target.value.trim().toUpperCase().replace(/USDT$/,"")||"BTC";e.target.value=SG.coin;saveSG()};
+  $("#sgTf").onchange=e=>{SG.tf=e.target.value;saveSG()};
+  $("#sgClosed").onchange=e=>{SG.closed=e.target.checked;saveSG()};
+  $("#sgGo").onclick=sgFetch;
+  document.querySelectorAll("#view [data-k]").forEach(i=>i.oninput=()=>{SG[i.dataset.k]=i.value;SG.src="Diisi manual";$("#sgMsg").textContent=SG.src;saveSG();sgResult()});
+  sgResult();
+}
 
 /* ---------- UI ---------- */
 const chips=$("#chips");
