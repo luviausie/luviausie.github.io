@@ -2,8 +2,11 @@ name: Bottom Formation Score
 
 on:
   schedule:
-    # Every day at 22:17 UTC (05:17 WIB), after the US close.
+    # Every day at 22:17 UTC (05:17 WIB), after the US close. GitHub can delay or
+    # skip scheduled runs, so two backups follow; each run just refreshes the same day.
     - cron: "17 22 * * *"
+    - cron: "47 23 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch:
   push:
     paths:
