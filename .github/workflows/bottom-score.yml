@@ -1,0 +1,52 @@
+name: Bottom Formation Score
+
+on:
+  schedule:
+    # Every day at 22:17 UTC (05:17 WIB), after the US close.
+    - cron: "17 22 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "bottom-score/scripts/**"
+      - "bottom-score/config/**"
+      - ".github/workflows/bottom-score.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bottom-score
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install requests pyyaml
+
+      - name: Score
+        run: python bottom-score/scripts/score.py
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add bottom-score/data
+          if git diff --cached --quiet; then
+            echo "No change in scores."
+            exit 0
+          fi
+          git commit -m "bottom-score: update $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
