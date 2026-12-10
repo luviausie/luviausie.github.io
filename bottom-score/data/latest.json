@@ -1,0 +1,1460 @@
+{
+ "generated_at": "2026-12-10T11:27:11+00:00",
+ "date": "2026-12-10",
+ "zones": [
+  {
+   "min": 80,
+   "label": "Strong bottom zone"
+  },
+  {
+   "min": 65,
+   "label": "Bottom forming"
+  },
+  {
+   "min": 50,
+   "label": "Early signs"
+  },
+  {
+   "min": 0,
+   "label": "No bottom signal"
+  }
+ ],
+ "categories": [
+  {
+   "cat": "valuation",
+   "label": "Valuation",
+   "max": 25
+  },
+  {
+   "cat": "momentum",
+   "label": "Technical momentum",
+   "max": 20
+  },
+  {
+   "cat": "sentiment",
+   "label": "Sentiment & positioning",
+   "max": 15
+  },
+  {
+   "cat": "cycle",
+   "label": "Cycle timing",
+   "max": 15
+  },
+  {
+   "cat": "capitulation",
+   "label": "Capitulation & volume",
+   "max": 10
+  },
+  {
+   "cat": "demand",
+   "label": "Institutional demand",
+   "max": 10
+  },
+  {
+   "cat": "reversal",
+   "label": "Reversal confirmation",
+   "max": 5
+  }
+ ],
+ "assets": [
+  {
+   "asset": "BTC",
+   "name": "Bitcoin",
+   "unit": "BTC/USD",
+   "price": 48196.185,
+   "price_date": "2026-12-10",
+   "peak": 124824.4537,
+   "peak_date": "2025-10-06",
+   "peak_label": "All-time high",
+   "from_peak_pct": -61.4,
+   "score": 85,
+   "zone": "Strong bottom zone",
+   "categories": [
+    {
+     "cat": "valuation",
+     "label": "Valuation",
+     "points": 22,
+     "max": 25
+    },
+    {
+     "cat": "momentum",
+     "label": "Technical momentum",
+     "points": 20,
+     "max": 20
+    },
+    {
+     "cat": "sentiment",
+     "label": "Sentiment & positioning",
+     "points": 15,
+     "max": 15
+    },
+    {
+     "cat": "cycle",
+     "label": "Cycle timing",
+     "points": 15,
+     "max": 15
+    },
+    {
+     "cat": "capitulation",
+     "label": "Capitulation & volume",
+     "points": 10,
+     "max": 10
+    },
+    {
+     "cat": "demand",
+     "label": "Institutional demand",
+     "points": 2,
+     "max": 10
+    },
+    {
+     "cat": "reversal",
+     "label": "Reversal confirmation",
+     "points": 1,
+     "max": 5
+    }
+   ],
+   "criteria": [
+    {
+     "id": "btc_mvrv",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "MVRV below 1 (price under realized price)",
+     "reading": "MVRV 0.98 on Dec 09; realized price ≈ $51,370",
+     "points": 8,
+     "max": 8,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_mvrv_z",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "MVRV Z-score at or below 0",
+     "reading": "MVRV Z-score −0.03",
+     "points": 6,
+     "max": 6,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_lth",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
+     "reading": "Price $48,196 vs LTH cost $47,600 (+1%)",
+     "points": 3,
+     "max": 6,
+     "status": "Partial",
+     "kind": "hybrid",
+     "source": "Price: Coinbase · LTH cost: manual",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "btc_sth_mvrv",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Short-term-holder MVRV ≤ 0.85",
+     "reading": "STH cost $64,100 → STH MVRV ≈ 0.75",
+     "points": 5,
+     "max": 5,
+     "status": "Yes",
+     "kind": "hybrid",
+     "source": "Price: Coinbase · STH cost: manual",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "btc_wrsi",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Weekly RSI ≤ 30 in the last 4 weeks",
+     "reading": "Lowest weekly RSI in 4 weeks: 26; now 29",
+     "points": 7,
+     "max": 7,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_drsi",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Daily RSI ≤ 20 in the last 30 days",
+     "reading": "Lowest daily RSI in 30 days: 10; now 32",
+     "points": 5,
+     "max": 5,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_200w",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Price ≥ 25% below the 200-week MA",
+     "reading": "200-week MA $68,588; price −30%",
+     "points": 8,
+     "max": 8,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_fng",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Crypto Fear & Greed ≤ 10",
+     "reading": "5 (Extreme Fear)",
+     "points": 8,
+     "max": 8,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "alternative.me",
+     "as_of": null
+    },
+    {
+     "id": "btc_funding",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Perp funding ≤ 0.005% per 8h (no crowded longs)",
+     "reading": "24h avg +0.0018% per 8h (Hyperliquid)",
+     "points": 4,
+     "max": 4,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Hyperliquid",
+     "as_of": null
+    },
+    {
+     "id": "btc_oi",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Futures open interest ≤ 5% of market cap",
+     "reading": "Futures OI 3.8% of market cap (ETH: 10.2%)",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "CoinDesk",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "btc_ath_months",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "11–15 months after the cycle all-time high",
+     "reading": "ATH $124,824 on Oct 06 2025 → 14.1 months",
+     "points": 8,
+     "max": 8,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_drawdown",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Drawdown from ATH ≥ 60%",
+     "reading": "−66% at the cycle low; −61% now",
+     "points": 4,
+     "max": 4,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_halving",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "15–18 months before the next halving",
+     "reading": "~16 months to the next halving (Apr 2028)",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "Halving schedule",
+     "as_of": null
+    },
+    {
+     "id": "btc_realized_loss",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Record daily realized losses",
+     "reading": "$23.6B net realized loss in one day",
+     "points": 4,
+     "max": 4,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "K33 Research",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "btc_liquidations",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Liquidation flush ≥ $2B in a day",
+     "reading": "More than $2.7B of leveraged positions wiped out in one day",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "Investing.com",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "btc_unrealized",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Record unrealized loss across holders",
+     "reading": "$177B net unrealized loss on Dec 5",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "Glassnode via Decrypt",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "btc_etf_week",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Spot ETFs net buyers over the last week (half if inflows only resumed)",
+     "reading": "+$214M, +$418M, +$152M on Dec 7–9, after −$1.8B the week before",
+     "points": 2,
+     "max": 4,
+     "status": "Partial",
+     "kind": "manual",
+     "source": "Farside, CoinGlass",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "btc_etf_month",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Spot ETF flows positive last month",
+     "reading": "November −$6.2B, a record outflow",
+     "points": 0,
+     "max": 3,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "CoinDesk",
+     "as_of": "2026-12-01"
+    },
+    {
+     "id": "macro_fed_easing",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Fed easing (liquidity tailwind)",
+     "reading": "Fed hiked 25 bp to 4.00–4.25% on Dec 9; dots show 2 more hikes in 2027",
+     "points": 0,
+     "max": 3,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "FOMC",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "btc_close_realized",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Daily close back above realized price",
+     "reading": "Price $48,196 vs realized price $51,370",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_higher_low",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Higher low confirmed above the cycle low (half if ≥ 10% off the low)",
+     "reading": "+13% above the $42,835 low (Dec 05); no confirmed higher low yet",
+     "points": 1,
+     "max": 2,
+     "status": "Partial",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    },
+    {
+     "id": "btc_divergence",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Weekly RSI bullish divergence",
+     "reading": "Weekly: low $46,335 (RSI 26) vs prior $59,517 (RSI 33)",
+     "points": 0,
+     "max": 1,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Coin Metrics",
+     "as_of": null
+    }
+   ],
+   "bottom_zone": "$40.7k–$47.8k (cycle low up to long-term-holder cost)",
+   "confirm": "A daily close above the realized price (~$51.7k), then a higher low above $40.7k, with ETF inflows holding.",
+   "notes_as_of": "2026-12-10"
+  },
+  {
+   "asset": "Gold",
+   "name": "Gold",
+   "unit": "COMEX gold, $/oz",
+   "price": null,
+   "price_date": null,
+   "peak": null,
+   "peak_date": null,
+   "peak_label": "All-time high",
+   "from_peak_pct": null,
+   "score": 10,
+   "zone": "No bottom signal",
+   "categories": [
+    {
+     "cat": "valuation",
+     "label": "Valuation",
+     "points": 0,
+     "max": 25
+    },
+    {
+     "cat": "momentum",
+     "label": "Technical momentum",
+     "points": 0,
+     "max": 20
+    },
+    {
+     "cat": "sentiment",
+     "label": "Sentiment & positioning",
+     "points": 0,
+     "max": 15
+    },
+    {
+     "cat": "cycle",
+     "label": "Cycle timing",
+     "points": 0,
+     "max": 15
+    },
+    {
+     "cat": "capitulation",
+     "label": "Capitulation & volume",
+     "points": 4,
+     "max": 10
+    },
+    {
+     "cat": "demand",
+     "label": "Institutional demand",
+     "points": 6,
+     "max": 10
+    },
+    {
+     "cat": "reversal",
+     "label": "Reversal confirmation",
+     "points": 0,
+     "max": 5
+    }
+   ],
+   "criteria": [
+    {
+     "id": "gold_dd",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Drawdown ≥ 30% from all-time high",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 8,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo (COMEX futures)",
+     "as_of": null
+    },
+    {
+     "id": "gold_fib",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Below the 38.2% retracement of the 2015–2026 bull",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_200w",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Within 10% of the 200-week MA (half if within 20%)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 6,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_support",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Major support broke intraday, then was reclaimed",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "hybrid",
+     "source": "Yahoo · level: manual",
+     "as_of": "2026-11-30"
+    },
+    {
+     "id": "gold_drsi",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Daily RSI ≤ 30 in the last 30 days",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_200d",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Price ≥ 15% below the 200-day SMA (partial if 10–15%)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_months",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "At least 3 straight monthly losses",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 6,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_cot_range",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Managed-money net long in the bottom 10% of its 3-year range",
+     "reading": "92,294 net on Dec 01 = 31% of its 3-year range",
+     "points": 0,
+     "max": 8,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "CFTC",
+     "as_of": null
+    },
+    {
+     "id": "gold_cot_short",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Managed money flipped net short",
+     "reading": "Managed money net long 92,294 contracts on Dec 01",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "CFTC",
+     "as_of": null
+    },
+    {
+     "id": "macro_fed_easing",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Fed easing cycle under way",
+     "reading": "Fed hiked 25 bp to 4.00–4.25% on Dec 9; dots show 2 more hikes in 2027",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "FOMC",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "gold_age",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Correction at least 9 months old",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_dxy",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "US dollar rolling over (half if ≥ 1.5% off its high)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo (DXY)",
+     "as_of": null
+    },
+    {
+     "id": "gold_volume_drop",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Heavy-volume monthly drop",
+     "reading": "Nov −6.4% as global gold volume rose 20% m/m to $441B a day",
+     "points": 4,
+     "max": 4,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "World Gold Council",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "gold_spring",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Failed breakdown at major support",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "hybrid",
+     "source": "Yahoo · level: manual",
+     "as_of": "2026-11-30"
+    },
+    {
+     "id": "gold_etf_capitulation",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "ETF capitulation (large, multi-week outflows)",
+     "reading": "Only modest: November outflows; year to date still +$40B",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "World Gold Council",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "gold_cb",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Central-bank buying above the 5-year average",
+     "reading": "Q3: 321 t vs 227 t average (+42% y/y)",
+     "points": 4,
+     "max": 4,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "World Gold Council",
+     "as_of": "2026-11-03"
+    },
+    {
+     "id": "gold_pboc",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "China's central bank still buying",
+     "reading": "25 straight months of buying",
+     "points": 2,
+     "max": 2,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "PBOC",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "gold_etf_flows",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Gold ETF flows positive last month",
+     "reading": "November outflows ended a four-month inflow streak",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "World Gold Council",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "gold_50d",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Reclaim the 50-day SMA",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_higher_low",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Higher low confirmed above the correction low (half if ≥ 10% off the low)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "gold_divergence",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Daily RSI bullish divergence",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 1,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    }
+   ],
+   "bottom_zone": "$3,426–$3,500 (November low and the top of the 2025 range)",
+   "confirm": "Reclaim the 50-day (~$4,000), ETF flows back to inflows, or any sign the Fed stops hiking.",
+   "notes_as_of": "2026-12-10"
+  },
+  {
+   "asset": "Silver",
+   "name": "Silver",
+   "unit": "COMEX silver, $/oz",
+   "price": null,
+   "price_date": null,
+   "peak": null,
+   "peak_date": null,
+   "peak_label": "All-time high",
+   "from_peak_pct": null,
+   "score": 12,
+   "zone": "No bottom signal",
+   "categories": [
+    {
+     "cat": "valuation",
+     "label": "Valuation",
+     "points": 0,
+     "max": 25
+    },
+    {
+     "cat": "momentum",
+     "label": "Technical momentum",
+     "points": 0,
+     "max": 20
+    },
+    {
+     "cat": "sentiment",
+     "label": "Sentiment & positioning",
+     "points": 8,
+     "max": 15
+    },
+    {
+     "cat": "cycle",
+     "label": "Cycle timing",
+     "points": 0,
+     "max": 15
+    },
+    {
+     "cat": "capitulation",
+     "label": "Capitulation & volume",
+     "points": 1,
+     "max": 10
+    },
+    {
+     "cat": "demand",
+     "label": "Institutional demand",
+     "points": 3,
+     "max": 10
+    },
+    {
+     "cat": "reversal",
+     "label": "Reversal confirmation",
+     "points": 0,
+     "max": 5
+    }
+   ],
+   "criteria": [
+    {
+     "id": "silver_dd",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Drawdown ≥ 50% from all-time high",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo (COMEX futures)",
+     "as_of": null
+    },
+    {
+     "id": "silver_200w",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Within 10% of the 200-week SMA (partial if within 20%)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_gsr80",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Gold/silver ratio ≥ 80 (silver cheap vs gold)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_gsr90",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Gold/silver ratio ≥ 90 (extreme)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_drsi",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Daily RSI ≤ 30 in the last 30 days",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_200d",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Price ≥ 25% below the 200-day SMA",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_6m",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Six-month decline ≥ 30%",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 6,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_cot_short",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Managed money flipped net short",
+     "reading": "Managed money net short 1,137 contracts on Dec 01",
+     "points": 8,
+     "max": 8,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "CFTC",
+     "as_of": null
+    },
+    {
+     "id": "silver_cot_pctile",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Positioning in the bottom 5% of weeks on record",
+     "reading": "Lower than 91% of 1,069 weeks since 2006",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "CFTC",
+     "as_of": null
+    },
+    {
+     "id": "macro_fed_easing",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Fed easing cycle under way",
+     "reading": "Fed hiked 25 bp to 4.00–4.25% on Dec 9; dots show 2 more hikes in 2027",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "FOMC",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "silver_age",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Correction at least 9 months old",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_dxy",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "US dollar rolling over (half if ≥ 1.5% off its high)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo (DXY)",
+     "as_of": null
+    },
+    {
+     "id": "silver_month_drop",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Monthly drop ≥ 10% into a new low",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 3,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_spring",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Undercut the 200-week SMA, then reclaimed it",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_etf_liquidation",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "ETF liquidation (partial if modest)",
+     "reading": "Holdings −1.2% m/m; ETP selling noted by the Silver Institute",
+     "points": 1,
+     "max": 3,
+     "status": "Partial",
+     "kind": "manual",
+     "source": "SMM, Silver Institute",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "silver_deficit",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Market still in supply deficit",
+     "reading": "6th straight deficit, ~35 Moz forecast for 2026",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "Silver Institute",
+     "as_of": "2026-11-12"
+    },
+    {
+     "id": "silver_industrial",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Industrial demand growing",
+     "reading": "Total demand seen −5% in 2026; solar thrifting",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "Silver Institute",
+     "as_of": "2026-11-12"
+    },
+    {
+     "id": "silver_etf_holdings",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Silver ETF holdings rising",
+     "reading": "Silver ETF holdings −1.2% m/m",
+     "points": 0,
+     "max": 3,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "SMM",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "silver_50d",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Reclaim the 50-day SMA",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_higher_low",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Higher low confirmed above the correction low (half if ≥ 10% off the low)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "silver_divergence",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Daily RSI bullish divergence",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 1,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    }
+   ],
+   "bottom_zone": "$38–$40 (2026 low and the 200-week SMA)",
+   "confirm": "A break above $47.1–47.3 and the 50-day, with the gold/silver ratio turning down.",
+   "notes_as_of": "2026-12-10"
+  },
+  {
+   "asset": "Oil",
+   "name": "Crude oil",
+   "unit": "WTI, $/bbl",
+   "price": null,
+   "price_date": null,
+   "peak": null,
+   "peak_date": null,
+   "peak_label": "Brent 52-week high",
+   "from_peak_pct": null,
+   "score": 24,
+   "zone": "No bottom signal",
+   "categories": [
+    {
+     "cat": "valuation",
+     "label": "Valuation",
+     "points": 0,
+     "max": 25
+    },
+    {
+     "cat": "momentum",
+     "label": "Technical momentum",
+     "points": 0,
+     "max": 20
+    },
+    {
+     "cat": "sentiment",
+     "label": "Sentiment & positioning",
+     "points": 10,
+     "max": 15
+    },
+    {
+     "cat": "cycle",
+     "label": "Cycle timing",
+     "points": 2,
+     "max": 15
+    },
+    {
+     "cat": "capitulation",
+     "label": "Capitulation & volume",
+     "points": 5,
+     "max": 10
+    },
+    {
+     "cat": "demand",
+     "label": "Institutional demand",
+     "points": 7,
+     "max": 10
+    },
+    {
+     "cat": "reversal",
+     "label": "Reversal confirmation",
+     "points": 0,
+     "max": 5
+    }
+   ],
+   "criteria": [
+    {
+     "id": "oil_breakeven",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "WTI at or below US shale new-well breakeven",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 10,
+     "status": "Not yet",
+     "kind": "hybrid",
+     "source": "Yahoo · breakeven: Dallas Fed (manual)",
+     "as_of": "2026-03-25"
+    },
+    {
+     "id": "oil_drawdown",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Brent ≥ 35% below its 52-week high (partial if ≥ 25%)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 8,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "oil_consensus",
+     "cat": "valuation",
+     "category": "Valuation",
+     "criterion": "Brent at or below 2027 consensus forecasts",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "hybrid",
+     "source": "Yahoo · consensus: manual",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "oil_drsi",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Daily RSI ≤ 30 in the last 30 days (partial if ≤ 35)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "oil_month",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Monthly drop ≥ 15%",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 7,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "oil_200d",
+     "cat": "momentum",
+     "category": "Technical momentum",
+     "criterion": "Price ≥ 10% below the 200-day SMA (partial if ≥ 5%)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 6,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "oil_cot_oi",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "WTI managed-money net long ≤ 2% of open interest",
+     "reading": "11,962 net = 0.6% of OI on Dec 01",
+     "points": 8,
+     "max": 8,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "CFTC",
+     "as_of": null
+    },
+    {
+     "id": "oil_brent_cot",
+     "cat": "sentiment",
+     "category": "Sentiment & positioning",
+     "criterion": "Brent managed money near a multi-month low (partial if just off it)",
+     "reading": "Jumped +45k to 175k lots on Dec 1, off a 5-month low",
+     "points": 2,
+     "max": 7,
+     "status": "Partial",
+     "kind": "manual",
+     "source": "ICE via Bloomberg",
+     "as_of": "2026-12-04"
+    },
+    {
+     "id": "oil_opec",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "OPEC+ cutting supply (partial if holding)",
+     "reading": "Holding quotas into 2027",
+     "points": 2,
+     "max": 5,
+     "status": "Partial",
+     "kind": "manual",
+     "source": "Reuters via Quartz",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "oil_balance",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Balance moving toward deficit",
+     "reading": "IEA sees a surplus from Q4 2026, larger in 2027",
+     "points": 0,
+     "max": 6,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "IEA",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "oil_forecasts",
+     "cat": "cycle",
+     "category": "Cycle timing",
+     "criterion": "Forecasts at or above spot",
+     "reading": "Most banks and the EIA sit below spot (EIA $85 avg 2027, Goldman $78 by end-2027)",
+     "points": 0,
+     "max": 4,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "EIA, Goldman Sachs",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "oil_liquidation",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Speculative long liquidation ≥ 75% (26 weeks)",
+     "reading": "Net long −89% since Sep 08 (111,731 → 11,962)",
+     "points": 5,
+     "max": 5,
+     "status": "Yes",
+     "kind": "auto",
+     "source": "CFTC",
+     "as_of": null
+    },
+    {
+     "id": "oil_washout",
+     "cat": "capitulation",
+     "category": "Capitulation & volume",
+     "criterion": "Washout low (volume spike or failed breakdown)",
+     "reading": "No washout: three straight weekly declines into the $79.95 low",
+     "points": 0,
+     "max": 5,
+     "status": "Not yet",
+     "kind": "manual",
+     "source": "InvestingLive",
+     "as_of": "2026-11-23"
+    },
+    {
+     "id": "oil_demand",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Demand growth ≥ 1.5 mb/d next year",
+     "reading": "IEA: about +2 mb/d in 2027, to 104.3 mb/d",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "IEA",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "oil_inventories",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "Inventories drawing (partial if only Cushing is low)",
+     "reading": "US crude +3.3M bbl to 422.2M; Cushing 25M, below its 5-year average",
+     "points": 1,
+     "max": 4,
+     "status": "Partial",
+     "kind": "manual",
+     "source": "EIA",
+     "as_of": "2026-12-08"
+    },
+    {
+     "id": "oil_china",
+     "cat": "demand",
+     "category": "Institutional demand",
+     "criterion": "China buying again",
+     "reading": "China back in the market",
+     "points": 3,
+     "max": 3,
+     "status": "Yes",
+     "kind": "manual",
+     "source": "Reuters via Yahoo Finance",
+     "as_of": "2026-12-09"
+    },
+    {
+     "id": "oil_200d_reclaim",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Reclaim the 200-day SMA",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "oil_higher_low",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Higher low above the low since the 6-month high (half if ≥ 10% off it)",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 2,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    },
+    {
+     "id": "oil_divergence",
+     "cat": "reversal",
+     "category": "Reversal confirmation",
+     "criterion": "Daily RSI bullish divergence",
+     "reading": "No data this run",
+     "points": 0,
+     "max": 1,
+     "status": "Not yet",
+     "kind": "auto",
+     "source": "Yahoo",
+     "as_of": null
+    }
+   ],
+   "bottom_zone": "No bottom zone yet. Supports: $79.95, then the July low at $67.24",
+   "confirm": "OPEC+ cuts or a lasting Hormuz outage, and WTI back above its 200-day (~$88).",
+   "notes_as_of": "2026-12-10"
+  }
+ ],
+ "diagnostics": [
+  {
+   "source": "coinmetrics",
+   "ok": true,
+   "metrics": "PriceUSD,CapMrktCurUSD,CapMVRVCur",
+   "rows": 5989,
+   "latest": "2026-12-09"
+  },
+  {
+   "source": "coinbase:BTC-USD",
+   "ok": true,
+   "price": 48196.185
+  },
+  {
+   "source": "alternative.me:fng",
+   "ok": true,
+   "value": 5,
+   "label": "Extreme Fear"
+  },
+  {
+   "source": "hyperliquid:funding",
+   "ok": true,
+   "hours": 24,
+   "pct_8h": 0.00176
+  },
+  {
+   "source": "yahoo:GC=F",
+   "ok": false,
+   "error": "only 270 bars"
+  },
+  {
+   "source": "yahoo:SI=F",
+   "ok": false,
+   "error": "only 270 bars"
+  },
+  {
+   "source": "yahoo:CL=F",
+   "ok": false,
+   "error": "only 270 bars"
+  },
+  {
+   "source": "yahoo:BZ=F",
+   "ok": false,
+   "error": "only 200 bars"
+  },
+  {
+   "source": "yahoo:DX-Y.NYB",
+   "ok": false,
+   "error": "only 169 bars"
+  },
+  {
+   "source": "cftc:gold",
+   "ok": true,
+   "rows": 1069,
+   "latest": "2026-12-01",
+   "net": 92294
+  },
+  {
+   "source": "cftc:silver",
+   "ok": true,
+   "rows": 1069,
+   "latest": "2026-12-01",
+   "net": -1137
+  },
+  {
+   "source": "cftc:wti",
+   "ok": true,
+   "rows": 1069,
+   "latest": "2026-12-01",
+   "net": 11962
+  }
+ ]
+}

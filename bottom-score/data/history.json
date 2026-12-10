@@ -1,0 +1,45 @@
+[
+ {
+  "date": "2026-12-10",
+  "BTC": 85,
+  "BTC_cats": {
+   "valuation": 22,
+   "momentum": 20,
+   "sentiment": 15,
+   "cycle": 15,
+   "capitulation": 10,
+   "demand": 2,
+   "reversal": 1
+  },
+  "Gold": 10,
+  "Gold_cats": {
+   "valuation": 0,
+   "momentum": 0,
+   "sentiment": 0,
+   "cycle": 0,
+   "capitulation": 4,
+   "demand": 6,
+   "reversal": 0
+  },
+  "Silver": 12,
+  "Silver_cats": {
+   "valuation": 0,
+   "momentum": 0,
+   "sentiment": 8,
+   "cycle": 0,
+   "capitulation": 1,
+   "demand": 3,
+   "reversal": 0
+  },
+  "Oil": 24,
+  "Oil_cats": {
+   "valuation": 0,
+   "momentum": 0,
+   "sentiment": 10,
+   "cycle": 2,
+   "capitulation": 5,
+   "demand": 7,
+   "reversal": 0
+  }
+ }
+]
