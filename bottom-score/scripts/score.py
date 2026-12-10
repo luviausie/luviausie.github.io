@@ -461,7 +461,7 @@ def main():
         hi = max(cl[-252:])
         off = cl[-1] / hi - 1
         s50 = sma(cl, 50)
-        rd = f"DXY {cl[-1]:.2f}, {pct(off)} from its 52-week high ({hi:.2f}); 50-day {s50:.2f}"
+        rd = f"DXY {cl[-1]:.2f}, " + f"{off * 100:.1f}%".replace("-", "−") + f" from its 52-week high ({hi:.2f}); 50-day {s50:.2f}"
         if cl[-1] < s50 and off <= -0.03:
             return "full", rd
         if off <= -0.015:
@@ -937,8 +937,8 @@ def main():
     assets_meta = manual.get("assets") or {}
     specs = [
         ("BTC", "Bitcoin", "BTC/USD", BTC, btc, lambda: peak(btc.bars) if btc else None),
-        ("Gold", "Gold", "COMEX gold, $/oz", GOLD, gold, lambda: peak(gold.bars) if gold else None),
-        ("Silver", "Silver", "COMEX silver, $/oz", SILVER, silver, lambda: peak(silver.bars) if silver else None),
+        ("Gold", "Gold", "gold, $/oz", GOLD, gold, lambda: peak(gold.bars) if gold else None),
+        ("Silver", "Silver", "silver, $/oz", SILVER, silver, lambda: peak(silver.bars) if silver else None),
         ("Oil", "Crude oil", "WTI, $/bbl", OIL, wti, lambda: peak(brent.bars, TODAY - dt.timedelta(days=365)) if brent else None),
     ]
     assets = []

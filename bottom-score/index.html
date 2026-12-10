@@ -21,11 +21,11 @@ h1{font-size:22px;margin:0}
 .take b{font-family:var(--mono)}
 .lbl{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 h2{font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
 .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ac)}
 .card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .card.on{background:var(--card)}
-.ch{display:flex;justify-content:space-between;align-items:baseline}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
 .ch b{font-size:16px}
 .ch span{font:11px var(--mono);color:var(--muted)}
 .ringbox{position:relative;width:124px;height:124px;margin:4px auto 2px}
@@ -48,7 +48,7 @@ h2{font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:up
 .tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl thead th{font:11px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;font-weight:600}
 .tw{overflow-x:auto}
-.mx td{font-family:var(--mono);min-width:72px}
+.mx td{font-family:var(--mono);min-width:64px;white-space:nowrap}
 .mx tbody th{font-weight:400;white-space:nowrap}
 .mx tr.tot th,.mx tr.tot td{font-weight:700;border-bottom:0}
 .mini{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
@@ -60,7 +60,7 @@ h2{font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:up
 .dh b{font:600 28px var(--mono)}
 .pill{font:700 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid currentColor;margin-left:8px}
 .two{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
-@media (max-width:640px){.two{grid-template-columns:1fr}.src{display:none}}
+@media (max-width:640px){.two{grid-template-columns:1fr}.src{display:none}.mx{font-size:13px}.mx tbody th{white-space:normal;min-width:96px}.mx th,.mx td{padding:6px 5px}.card{padding:12px 10px}.ringbox,.ringbox svg{width:108px;height:108px}.rn b{font-size:30px}.kv{font-size:13px}}
 .bar{margin-bottom:10px}
 .bt{display:flex;justify-content:space-between;font-size:14px}
 .bt span:last-child{font-family:var(--mono)}
@@ -190,7 +190,7 @@ function renderCards() {
       h("div", {class: "delta"}, d == null ? "first reading" : h("span", {class: d > 0 ? "up" : d < 0 ? "down" : ""}, signed(d, " pts")), d == null ? "" : ` vs ${fmtDate(prev.date)}`),
       h("div", {class: "kv"},
         h("div", null, h("span", null, "PRICE"), money(a.price)),
-        h("div", null, h("span", null, a.asset === "Oil" ? "BRENT VS 52W HIGH" : "FROM ATH"),
+        h("div", null, h("span", null, a.asset === "Oil" ? "BRENT, FROM HIGH" : "FROM ATH"),
           h("b", {class: "down", style: "font-weight:400"}, a.from_peak_pct == null ? "—" : signed(Math.round(a.from_peak_pct), "%")))));
     wrap.append(card);
   }
