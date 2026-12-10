@@ -1,0 +1,186 @@
+# Bottom Formation Score — manual inputs
+#
+# The daily job computes most criteria from live data. The ones below change
+# slowly (monthly or quarterly), have no free feed, or need judgment, so they
+# are set here. Edit this file on GitHub when the news changes; the next run
+# (or any commit to this file) rescores everything.
+#
+#   status:  yes | partial | no      (yes = full points, partial = the partial points in the rule)
+#   reading: one line shown on the page
+#   as_of:   date of the reading — the page flags items older than 45 days
+
+inputs:
+  # Levels compared with the live price ("hybrid" criteria)
+  btc_lth_cost:          {value: 47600, source: MacroMicro, as_of: 2026-12-09, note: "Long-term-holder realized price"}
+  btc_sth_cost:          {value: 64100, source: MacroMicro, as_of: 2026-12-09, note: "Short-term-holder realized price"}
+  gold_support:          {value: 3500,  source: World Gold Council, as_of: 2026-11-30, note: "Top of the April/August 2025 range"}
+  gold_bull_start:       {value: 1046,  note: "Dec 2015 low; start of the 2015–2026 bull (for the 38.2% retracement)"}
+  oil_breakeven:         {value: 66,    source: Dallas Fed Energy Survey, as_of: 2026-03-25, note: "WTI needed to drill a new well profitably"}
+  brent_consensus_2027:  {value: 85,    source: EIA STEO, as_of: 2026-12-09, note: "Average Brent forecast for 2027"}
+  next_halving:          {value: 2028-04-15, note: "Estimated block-height date"}
+
+items:
+  # ---------------- shared macro (used by Bitcoin, Gold, Silver)
+  macro_fed_easing:
+    status: no
+    reading: "Fed hiked 25 bp to 4.00–4.25% on Dec 9; dots show 2 more hikes in 2027"
+    source: FOMC
+    as_of: 2026-12-09
+
+  # ---------------- Bitcoin
+  btc_oi:
+    status: yes
+    reading: "Futures OI 3.8% of market cap (ETH: 10.2%)"
+    source: CoinDesk
+    as_of: 2026-12-08
+  btc_realized_loss:
+    status: yes
+    reading: "$23.6B net realized loss in one day"
+    source: K33 Research
+    as_of: 2026-12-08
+  btc_liquidations:
+    status: yes
+    reading: "More than $2.7B of leveraged positions wiped out in one day"
+    source: Investing.com
+    as_of: 2026-12-08
+  btc_unrealized:
+    status: yes
+    reading: "$177B net unrealized loss on Dec 5"
+    source: Glassnode via Decrypt
+    as_of: 2026-12-08
+  btc_etf_week:
+    status: partial
+    reading: "+$214M, +$418M, +$152M on Dec 7–9, after −$1.8B the week before"
+    source: Farside, CoinGlass
+    as_of: 2026-12-09
+  btc_etf_month:
+    status: no
+    reading: "November −$6.2B, a record outflow"
+    source: CoinDesk
+    as_of: 2026-12-01
+  # Fallbacks, used only if Coin Metrics' free MVRV data is unavailable on a run
+  btc_mvrv:
+    status: yes
+    reading: "MVRV 0.92 on Dec 7; realized price ≈ $51.7k"
+    source: Coin Metrics
+    as_of: 2026-12-07
+  btc_mvrv_z:
+    status: yes
+    reading: "MVRV Z-score −0.03 on Dec 9"
+    source: Kote Charts
+    as_of: 2026-12-09
+  btc_close_realized:
+    status: no
+    reading: "Below the ~$51.7k realized price"
+    source: Coin Metrics
+    as_of: 2026-12-10
+
+  # ---------------- Gold
+  gold_volume_drop:
+    status: yes
+    reading: "Nov −6.4% as global gold volume rose 20% m/m to $441B a day"
+    source: World Gold Council
+    as_of: 2026-12-09
+  gold_etf_capitulation:
+    status: no
+    reading: "Only modest: November outflows; year to date still +$40B"
+    source: World Gold Council
+    as_of: 2026-12-09
+  gold_cb:
+    status: yes
+    reading: "Q3: 321 t vs 227 t average (+42% y/y)"
+    source: World Gold Council
+    as_of: 2026-11-03
+  gold_pboc:
+    status: yes
+    reading: "25 straight months of buying"
+    source: PBOC
+    as_of: 2026-12-08
+  gold_etf_flows:
+    status: no
+    reading: "November outflows ended a four-month inflow streak"
+    source: World Gold Council
+    as_of: 2026-12-09
+
+  # ---------------- Silver
+  silver_etf_liquidation:
+    status: partial
+    reading: "Holdings −1.2% m/m; ETP selling noted by the Silver Institute"
+    source: SMM, Silver Institute
+    as_of: 2026-12-09
+  silver_deficit:
+    status: yes
+    reading: "6th straight deficit, ~35 Moz forecast for 2026"
+    source: Silver Institute
+    as_of: 2026-11-12
+  silver_industrial:
+    status: no
+    reading: "Total demand seen −5% in 2026; solar thrifting"
+    source: Silver Institute
+    as_of: 2026-11-12
+  silver_etf_holdings:
+    status: no
+    reading: "Silver ETF holdings −1.2% m/m"
+    source: SMM
+    as_of: 2026-12-09
+
+  # ---------------- Crude oil
+  oil_brent_cot:
+    status: partial
+    reading: "Jumped +45k to 175k lots on Dec 1, off a 5-month low"
+    source: ICE via Bloomberg
+    as_of: 2026-12-04
+  oil_opec:
+    status: partial
+    reading: "Holding quotas into 2027"
+    source: Reuters via Quartz
+    as_of: 2026-12-08
+  oil_balance:
+    status: no
+    reading: "IEA sees a surplus from Q4 2026, larger in 2027"
+    source: IEA
+    as_of: 2026-12-09
+  oil_forecasts:
+    status: no
+    reading: "Most banks and the EIA sit below spot (EIA $85 avg 2027, Goldman $78 by end-2027)"
+    source: EIA, Goldman Sachs
+    as_of: 2026-12-09
+  oil_washout:
+    status: no
+    reading: "No washout: three straight weekly declines into the $79.95 low"
+    source: InvestingLive
+    as_of: 2026-11-23
+  oil_demand:
+    status: yes
+    reading: "IEA: about +2 mb/d in 2027, to 104.3 mb/d"
+    source: IEA
+    as_of: 2026-12-09
+  oil_inventories:
+    status: partial
+    reading: "US crude +3.3M bbl to 422.2M; Cushing 25M, below its 5-year average"
+    source: EIA
+    as_of: 2026-12-08
+  oil_china:
+    status: yes
+    reading: "China back in the market"
+    source: Reuters via Yahoo Finance
+    as_of: 2026-12-09
+
+# Written notes per asset (shown under "Likely bottom zone" and "What would confirm it")
+assets:
+  BTC:
+    as_of: 2026-12-10
+    bottom_zone: "$40.7k–$47.8k (cycle low up to long-term-holder cost)"
+    confirm: "A daily close above the realized price (~$51.7k), then a higher low above $40.7k, with ETF inflows holding."
+  Gold:
+    as_of: 2026-12-10
+    bottom_zone: "$3,426–$3,500 (November low and the top of the 2025 range)"
+    confirm: "Reclaim the 50-day (~$4,000), ETF flows back to inflows, or any sign the Fed stops hiking."
+  Silver:
+    as_of: 2026-12-10
+    bottom_zone: "$38–$40 (2026 low and the 200-week SMA)"
+    confirm: "A break above $47.1–47.3 and the 50-day, with the gold/silver ratio turning down."
+  Oil:
+    as_of: 2026-12-10
+    bottom_zone: "No bottom zone yet. Supports: $79.95, then the July low at $67.24"
+    confirm: "OPEC+ cuts or a lasting Hormuz outage, and WTI back above its 200-day (~$88)."
