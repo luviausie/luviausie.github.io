@@ -94,8 +94,10 @@ def fetch_yahoo(symbol: str) -> Series:
     err = None
     for host in ("query1", "query2"):
         try:
+            # range=max silently returns monthly bars, so ask for an explicit daily window
             r = _get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{symbol}",
-                     params={"range": "max", "interval": "1d", "includePrePost": "false"})
+                     params={"period1": int(dt.datetime(2007, 1, 1, tzinfo=dt.timezone.utc).timestamp()),
+                             "period2": int(time.time()) + 86400, "interval": "1d", "includePrePost": "false"})
             res = r.json()["chart"]["result"][0]
             off = res.get("meta", {}).get("gmtoffset", 0) or 0
             q = res["indicators"]["quote"][0]
@@ -710,13 +712,15 @@ def main():
         return f
 
     def cot_pctile(rows, th=0.05):
+        """Percentile of managed-money net as a share of open interest, across all weeks on record."""
         def f(_):
             if not rows:
                 return None
-            nets = [r["net"] for r in rows]
-            cur = nets[-1]
-            p = sum(1 for x in nets if x < cur) / len(nets)
-            return ("full" if p <= th else "none"), f"Lower than {100 - p * 100:.0f}% of {len(nets):,} weeks since {rows[0]['d']:%Y}"
+            vals = [r["net"] / r["oi"] for r in rows if r["oi"]]
+            cur = vals[-1]
+            p = sum(1 for x in vals if x < cur) / len(vals)
+            return ("full" if p <= th else "none"), (f"Net {cur * 100:+.1f}% of OI: lower than {100 - p * 100:.0f}% "
+                                                      f"of {len(vals):,} weeks since {rows[0]['d']:%Y}").replace("+-", "−").replace("-", "−")
         return f
 
     def spring(ser, level_fn, label):

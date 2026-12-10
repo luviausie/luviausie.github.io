@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<title>Bottom Formation Score</title>
+<style>
+:root{--bg:#0b0f17;--panel:#0f1622;--card:#151d2b;--line:#243044;--text:#e5e7eb;--muted:#8b98ad;--green:#22c55e;--red:#ef4444;--yellow:#f5b83d;--blue:#6d83ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --c-btc:#f7931a;--c-gold:#e5c158;--c-silver:#aab6c8;--c-oil:#6d83ff}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+.wrap{max-width:900px;margin:0 auto;padding:14px 16px 70px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+.back{font:13px var(--mono);text-decoration:none}
+.upd{font:13px var(--mono);color:var(--muted);margin-top:4px}
+.take{margin:12px 0 0;font-size:16px;line-height:1.5}
+.take b{font-family:var(--mono)}
+.lbl{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+h2{font-size:13px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;border-top:3px solid var(--ac)}
+.card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card.on{background:var(--card)}
+.ch{display:flex;justify-content:space-between;align-items:baseline}
+.ch b{font-size:16px}
+.ch span{font:11px var(--mono);color:var(--muted)}
+.ringbox{position:relative;width:124px;height:124px;margin:4px auto 2px}
+.ringbox svg{width:124px;height:124px;display:block}
+.rn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rn b{font:600 36px/1 var(--mono)}
+.rn span{font:11px var(--mono);color:var(--muted)}
+.zone{text-align:center;font-weight:700;font-size:14px}
+.delta{text-align:center;font:12px var(--mono);color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-family:var(--mono);font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.kv span{display:block;font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--yellow)}.muted{color:var(--muted)}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px}
+.chart{position:relative;min-height:220px}
+.chart svg{display:block;width:100%;height:240px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px var(--mono);color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:12px var(--mono);white-space:nowrap;box-shadow:0 6px 20px #0008;display:none;z-index:2}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl thead th{font:11px var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;font-weight:600}
+.tw{overflow-x:auto}
+.mx td{font-family:var(--mono);min-width:72px}
+.mx tbody th{font-weight:400;white-space:nowrap}
+.mx tr.tot th,.mx tr.tot td{font-weight:700;border-bottom:0}
+.mini{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.mini b,.trk b{display:block;height:100%;border-radius:3px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 15px system-ui,sans-serif;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--text);border-bottom-color:var(--ac,var(--blue))}
+.dh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.dh b{font:600 28px var(--mono)}
+.pill{font:700 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid currentColor;margin-left:8px}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.src{display:none}}
+.bar{margin-bottom:10px}
+.bt{display:flex;justify-content:space-between;font-size:14px}
+.bt span:last-child{font-family:var(--mono)}
+.trk{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.note h4{font:11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:0 0 3px;font-weight:600}
+.note p{margin:0 0 12px}
+.note small{font:11px var(--mono);color:var(--muted)}
+.ck td:nth-child(4){font-family:var(--mono);white-space:nowrap;text-align:right}
+.ck tr.grp td{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:14px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.st{white-space:nowrap;font-size:13px}
+.tag{border:1px solid var(--line);border-radius:6px;padding:0 5px;font:10px var(--mono);color:var(--muted);margin-left:4px;white-space:nowrap}
+.tag.man{border-color:#4a3a12;color:var(--yellow)}
+.rd{color:#cbd3df}
+.src{font:11px var(--mono);color:var(--muted)}
+.stale{color:var(--yellow)}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--muted);font-size:14px;line-height:1.55}
+.diag{font:12px var(--mono);list-style:none;padding:0;margin:8px 0 0}
+.diag li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.err{color:var(--red)}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Bottom Formation Score</h1>
+    <a class="back" href="../">← Whale Terminal</a>
+  </div>
+  <div class="upd" id="upd">Loading…</div>
+  <p class="take" id="take"></p>
+
+  <div class="cards" id="cards"></div>
+
+  <h2>Score history</h2>
+  <div class="box">
+    <div class="chart" id="chart"><div class="empty">Loading…</div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <h2>Signal groups side by side</h2>
+  <div class="box tw"><table class="tbl mx" id="matrix"></table></div>
+
+  <h2>Checklist by asset</h2>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="box" id="detail"></div>
+
+  <details>
+    <summary>How the score works</summary>
+    <p>Each asset is scored out of 100 on the same seven signal groups with the same weights (valuation 25, momentum 20, sentiment 15, cycle 15, capitulation 10, demand 10, reversal 5), so the four scores compare directly. A criterion earns its full points when its threshold is met; some earn partial points as their wording says.</p>
+    <p><b>AUTO</b> criteria are recomputed every day from free public data. <b>HYBRID</b> criteria compare the live price with a level kept in the manual file. <b>MANUAL</b> criteria (central-bank buying, ETF flows, OPEC+, the Fed and similar) are set by hand in <a id="editlink" href="https://github.com/luviausie/luviausie.github.io/edit/main/bottom-score/config/manual.yaml">config/manual.yaml</a>; items older than 45 days are marked stale.</p>
+    <p>Zones: 80–100 strong bottom zone · 65–79 bottom forming · 50–64 early signs · below 50 no bottom signal. The score counts how many bottom signals are present at once. It is not a probability that the low is in, and not a trade signal.</p>
+  </details>
+  <details>
+    <summary>Data sources on the last run</summary>
+    <ul class="diag" id="diag"></ul>
+  </details>
+</div>
+
+<script>
+const COLORS = {BTC: "var(--c-btc)", Gold: "var(--c-gold)", Silver: "var(--c-silver)", Oil: "var(--c-oil)"};
+const ZONE_COLOR = s => s >= 80 ? "var(--green)" : s >= 65 ? "var(--blue)" : s >= 50 ? "var(--yellow)" : "var(--muted)";
+const FILL = f => f >= 0.8 ? "var(--green)" : f >= 0.4 ? "var(--yellow)" : "var(--red)";
+const STALE_DAYS = 45;
+let DATA = null, HIST = [], CUR = "BTC";
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    if (k === "style") e.style.cssText = attrs[k];
+    else if (k === "class") e.className = attrs[k];
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const SVGNS = "http://www.w3.org/2000/svg";
+function s(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function money(v) { if (v == null) return "—"; return v >= 1000 ? "$" + Math.round(v).toLocaleString("en-US") : "$" + v.toFixed(2); }
+function signed(v, unit = "") { if (v == null) return "—"; return (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v) + unit; }
+function fmtDate(iso) { const d = new Date(iso + "T00:00:00Z"); return d.toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"}); }
+function daysOld(iso) { if (!iso) return null; return Math.floor((Date.now() - new Date(iso + "T00:00:00Z")) / 864e5); }
+
+function prevRow(date) { for (let i = HIST.length - 1; i >= 0; i--) if (HIST[i].date < date) return HIST[i]; return null; }
+
+function ring(score) {
+  const svg = s("svg", {viewBox: "0 0 124 124", role: "img", "aria-label": `Score ${score} of 100`});
+  const R = 52, W = 11, C = 62, L = 2 * Math.PI * R;
+  svg.append(s("circle", {cx: C, cy: C, r: R, fill: "none", stroke: "#243044", "stroke-width": W}));
+  const arc = s("circle", {cx: C, cy: C, r: R, fill: "none", "stroke-width": W, "stroke-linecap": "round",
+    transform: `rotate(-90 ${C} ${C})`, "stroke-dasharray": `${L * score / 100} ${L}`});
+  arc.style.stroke = ZONE_COLOR(score);
+  svg.append(arc);
+  return svg;
+}
+
+function renderHeader() {
+  const g = new Date(DATA.generated_at);
+  document.getElementById("upd").textContent =
+    "Updated " + g.toLocaleString("en-GB", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"}) +
+    " · refreshes daily ~05:20 WIB";
+  const A = DATA.assets.slice().sort((a, b) => b.score - a.score);
+  const top = A[0], bot = A[A.length - 1];
+  const rev = {};
+  for (const a of DATA.assets) for (const c of a.categories) { rev[c.cat] = rev[c.cat] || {label: c.label, p: 0, m: 0}; rev[c.cat].p += c.points; rev[c.cat].m += c.max; }
+  const weak = Object.values(rev).sort((x, y) => x.p / x.m - y.p / y.m)[0];
+  const take = document.getElementById("take");
+  take.replaceChildren(top.name + " scores highest at ", h("b", null, top.score), ` (${top.zone.toLowerCase()}); ${bot.name.toLowerCase()} lowest at `,
+    h("b", null, bot.score), `. Weakest group across all four: ${weak.label.toLowerCase()}, at `, h("b", null, Math.round(weak.p / weak.m * 100) + "%"), " of its points.");
+}
+
+function renderCards() {
+  const wrap = document.getElementById("cards");
+  wrap.replaceChildren();
+  const prev = prevRow(DATA.date);
+  for (const a of DATA.assets) {
+    const d = prev && prev[a.asset] != null ? a.score - prev[a.asset] : null;
+    const card = h("div", {class: "card" + (a.asset === CUR ? " on" : ""), tabindex: "0", role: "button", style: `--ac:${COLORS[a.asset]}`,
+      "aria-label": `${a.name}: show checklist`, onclick: () => pick(a.asset, true),
+      onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(a.asset, true); } }},
+      h("div", {class: "ch"}, h("b", null, a.name), h("span", null, a.unit)),
+      h("div", {class: "ringbox"}, ring(a.score), h("div", {class: "rn"}, h("b", null, a.score), h("span", null, "/ 100"))),
+      h("div", {class: "zone", style: `color:${ZONE_COLOR(a.score)}`}, a.zone),
+      h("div", {class: "delta"}, d == null ? "first reading" : h("span", {class: d > 0 ? "up" : d < 0 ? "down" : ""}, signed(d, " pts")), d == null ? "" : ` vs ${fmtDate(prev.date)}`),
+      h("div", {class: "kv"},
+        h("div", null, h("span", null, "PRICE"), money(a.price)),
+        h("div", null, h("span", null, a.asset === "Oil" ? "BRENT VS 52W HIGH" : "FROM ATH"),
+          h("b", {class: "down", style: "font-weight:400"}, a.from_peak_pct == null ? "—" : signed(Math.round(a.from_peak_pct), "%")))));
+    wrap.append(card);
+  }
+}
+
+function renderChart() {
+  const box = document.getElementById("chart");
+  box.replaceChildren();
+  const rows = HIST.slice(-180);
+  const leg = document.getElementById("legend");
+  leg.replaceChildren(...DATA.assets.map(a => h("span", null, h("i", {style: `background:${COLORS[a.asset]}`}), a.name)));
+  if (!rows.length) { box.append(h("div", {class: "empty"}, "No history yet.")); return; }
+  const Wd = Math.max(300, box.clientWidth), Ht = 240, m = {l: 30, r: 10, t: 10, b: 24};
+  const svg = s("svg", {viewBox: `0 0 ${Wd} ${Ht}`, role: "img", "aria-label": "Daily Bottom Formation Score for each asset"});
+  const x = i => m.l + (rows.length === 1 ? (Wd - m.l - m.r) / 2 : i * (Wd - m.l - m.r) / (rows.length - 1));
+  const y = v => m.t + (100 - v) * (Ht - m.t - m.b) / 100;
+  // zone bands
+  [[80, 100, "#22c55e"], [65, 80, "#6d83ff"], [50, 65, "#f5b83d"]].forEach(([lo, hi, c]) =>
+    svg.append(s("rect", {x: m.l, y: y(hi), width: Wd - m.l - m.r, height: y(lo) - y(hi), fill: c, "fill-opacity": 0.06})));
+  for (const v of [0, 25, 50, 65, 80, 100]) {
+    svg.append(s("line", {x1: m.l, x2: Wd - m.r, y1: y(v), y2: y(v), stroke: "#243044", "stroke-width": 1}));
+    const t = s("text", {x: m.l - 6, y: y(v) + 4, "text-anchor": "end", fill: "#8b98ad", "font-size": 10, "font-family": "ui-monospace,monospace"}); t.textContent = v; svg.append(t);
+  }
+  const ticks = Math.min(rows.length, Math.max(2, Math.floor((Wd - 60) / 90)));
+  for (let k = 0; k < ticks; k++) {
+    const i = rows.length === 1 ? 0 : Math.round(k * (rows.length - 1) / Math.max(1, ticks - 1));
+    const t = s("text", {x: x(i), y: Ht - 6, "text-anchor": k === 0 && rows.length > 1 ? "start" : k === ticks - 1 && rows.length > 1 ? "end" : "middle", fill: "#8b98ad", "font-size": 10, "font-family": "ui-monospace,monospace"});
+    t.textContent = new Date(rows[i].date + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"}); svg.append(t);
+  }
+  for (const a of DATA.assets) {
+    const pts = rows.map((r, i) => r[a.asset] == null ? null : [x(i), y(r[a.asset])]).filter(Boolean);
+    if (pts.length > 1) {
+      const p = s("polyline", {points: pts.map(q => q.join(",")).join(" "), fill: "none", "stroke-width": 2, "stroke-linejoin": "round"});
+      p.style.stroke = COLORS[a.asset]; svg.append(p);
+    }
+    const lp = pts[pts.length - 1];
+    if (lp) { const c = s("circle", {cx: lp[0], cy: lp[1], r: 3.5}); c.style.fill = COLORS[a.asset]; svg.append(c); }
+  }
+  const guide = s("line", {y1: m.t, y2: Ht - m.b, stroke: "#8b98ad", "stroke-dasharray": "3 3", visibility: "hidden"});
+  svg.append(guide);
+  box.append(svg);
+  const tip = h("div", {class: "tip"}); box.append(tip);
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * Wd / r.width;
+    let i = rows.length === 1 ? 0 : Math.round((px - m.l) / ((Wd - m.l - m.r) / (rows.length - 1)));
+    i = Math.max(0, Math.min(rows.length - 1, i));
+    const row = rows[i];
+    guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i)); guide.setAttribute("visibility", "visible");
+    tip.replaceChildren(h("div", {class: "muted"}, fmtDate(row.date)),
+      ...DATA.assets.map(a => h("div", null, h("span", {style: `color:${COLORS[a.asset]}`}, "● "), `${a.name} ${row[a.asset] ?? "—"}`)));
+    tip.style.display = "block";
+    const left = x(i) * r.width / Wd;
+    tip.style.left = Math.min(Math.max(0, left + 12), r.width - tip.offsetWidth) + "px";
+    tip.style.top = "8px";
+  };
+  const hide = () => { tip.style.display = "none"; guide.setAttribute("visibility", "hidden"); };
+  svg.addEventListener("mousemove", move); svg.addEventListener("touchstart", move, {passive: true});
+  svg.addEventListener("touchmove", move, {passive: true}); svg.addEventListener("mouseleave", hide);
+  if (rows.length < 3) box.append(h("div", {class: "muted", style: "font-size:13px;margin-top:4px"}, "History builds up with each daily run."));
+}
+
+function renderMatrix() {
+  const t = document.getElementById("matrix");
+  const head = h("thead", null, h("tr", null, h("th", null, "Signal group"), DATA.assets.map(a => h("th", null, a.name))));
+  const body = h("tbody");
+  for (const c of DATA.categories) {
+    body.append(h("tr", null, h("th", null, c.label), DATA.assets.map(a => {
+      const x = a.categories.find(z => z.cat === c.cat);
+      const f = x.points / x.max;
+      return h("td", null, h("div", null, h("b", null, x.points), h("span", {class: "muted"}, " / " + x.max)),
+        h("div", {class: "mini"}, h("b", {style: `width:${(f * 100).toFixed(1)}%;background:${FILL(f)}`})));
+    })));
+  }
+  body.append(h("tr", {class: "tot"}, h("th", null, "Score"), DATA.assets.map(a => h("td", {style: `color:${ZONE_COLOR(a.score)}`}, a.score))));
+  t.replaceChildren(head, body);
+}
+
+function renderTabs() {
+  const tabs = document.getElementById("tabs");
+  tabs.replaceChildren(...DATA.assets.map(a => h("button", {role: "tab", "aria-selected": String(a.asset === CUR), class: a.asset === CUR ? "on" : "",
+    style: `--ac:${COLORS[a.asset]}`, onclick: () => pick(a.asset, false)}, a.name)));
+}
+
+function renderDetail() {
+  const a = DATA.assets.find(z => z.asset === CUR);
+  const box = document.getElementById("detail");
+  const strong = a.categories.filter(c => c.points / c.max >= 0.8).map(c => c.label);
+  const miss = a.categories.filter(c => c.points / c.max < 0.4).map(c => `${c.label} (${c.points}/${c.max})`);
+  const read = (strong.length ? "Strong: " + strong.join(", ") + ". " : "") + (miss.length ? "Missing: " + miss.join(", ") + "." : "No group is badly missing.");
+  const bars = h("div", null, a.categories.map(c => {
+    const f = c.points / c.max;
+    return h("div", {class: "bar"}, h("div", {class: "bt"}, h("span", null, c.label), h("span", null, `${c.points}/${c.max}`)),
+      h("div", {class: "trk"}, h("b", {style: `width:${(f * 100).toFixed(1)}%;background:${FILL(f)}`})));
+  }));
+  const nOld = daysOld(a.notes_as_of);
+  const notes = h("div", {class: "note"},
+    h("h4", null, "Likely bottom zone"), h("p", null, a.bottom_zone || "—"),
+    h("h4", null, "What would confirm it"), h("p", null, a.confirm || "—"),
+    h("h4", null, "Read"), h("p", null, read),
+    a.notes_as_of ? h("small", {class: nOld > STALE_DAYS ? "stale" : ""}, `Zone notes as of ${fmtDate(a.notes_as_of)}${nOld > STALE_DAYS ? " · stale" : ""}`) : null);
+  const tbody = h("tbody");
+  let cat = null;
+  const DOT = {Yes: "var(--green)", Partial: "var(--yellow)", "Not yet": "var(--red)"};
+  for (const c of a.criteria) {
+    if (c.cat !== cat) { cat = c.cat; tbody.append(h("tr", {class: "grp"}, h("td", {colspan: 5}, c.category))); }
+    const old = daysOld(c.as_of);
+    const stale = c.kind !== "auto" && old != null && old > STALE_DAYS;
+    tbody.append(h("tr", null,
+      h("td", {class: "st"}, h("span", {class: "dot", style: `background:${DOT[c.status]}`}), c.status),
+      h("td", null, c.criterion, h("span", {class: "tag" + (c.kind === "auto" ? "" : " man")}, c.kind.toUpperCase())),
+      h("td", {class: "rd"}, c.reading),
+      h("td", null, `${c.points}/${c.max}`),
+      h("td", {class: "src"}, c.source || "", c.as_of ? h("div", {class: stale ? "stale" : ""}, fmtDate(c.as_of) + (stale ? " · stale" : "")) : null)));
+  }
+  box.style.borderTop = `3px solid ${COLORS[a.asset]}`;
+  box.replaceChildren(
+    h("div", {class: "dh"}, h("div", null, h("span", {class: "lbl"}, a.name + " · " + a.unit)),
+      h("div", null, h("b", null, a.score), h("span", {class: "muted"}, " / 100"), h("span", {class: "pill", style: `color:${ZONE_COLOR(a.score)}`}, a.zone))),
+    h("div", {class: "two"}, bars, notes),
+    h("div", {class: "tw", style: "margin-top:14px"}, h("table", {class: "tbl ck"},
+      h("thead", null, h("tr", null, h("th", null, "Status"), h("th", null, "Signal"), h("th", null, "Reading now"), h("th", null, "Pts"), h("th", {class: "src"}, "Source"))),
+      tbody)));
+}
+
+function renderDiag() {
+  const ul = document.getElementById("diag");
+  ul.replaceChildren(...DATA.diagnostics.map(d => h("li", {class: d.ok ? "" : "err"},
+    (d.ok ? "✓ " : "✗ ") + d.source + (d.ok ? (d.latest ? " · latest " + d.latest : "") + (d.rows ? " · " + d.rows + " rows" : "") : " · " + (d.error || "failed")))));
+}
+
+function pick(asset, scroll) {
+  CUR = asset;
+  history.replaceState(null, "", "#" + asset.toLowerCase());
+  renderCards(); renderTabs(); renderDetail();
+  if (scroll) document.getElementById("tabs").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: no-preference)").matches ? "smooth" : "auto", block: "start"});
+}
+
+async function load() {
+  try {
+    const bust = "?t=" + Date.now();
+    const [l, hst] = await Promise.all([fetch("data/latest.json" + bust).then(r => r.json()), fetch("data/history.json" + bust).then(r => r.json()).catch(() => [])]);
+    DATA = l; HIST = hst || [];
+    const want = (location.hash || "").slice(1).toLowerCase();
+    const hit = DATA.assets.find(a => a.asset.toLowerCase() === want);
+    if (hit) CUR = hit.asset;
+    renderHeader(); renderCards(); renderChart(); renderMatrix(); renderTabs(); renderDetail(); renderDiag();
+  } catch (e) {
+    document.getElementById("upd").textContent = "Could not load the scores yet. The daily job writes them to data/latest.json.";
+  }
+}
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => DATA && renderChart(), 150); });
+load();
+</script>
+</body>
+</html>
