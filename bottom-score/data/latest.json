@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T11:30:22+00:00",
+ "generated_at": "2026-12-10T11:31:57+00:00",
  "date": "2026-12-10",
  "zones": [
   {
@@ -61,7 +61,7 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 48189.805,
+   "price": 48181.765,
    "price_date": "2026-12-10",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $48,190 vs LTH cost $47,600 (+1%)",
+     "reading": "Price $48,182 vs LTH cost $47,600 (+1%)",
      "points": 3,
      "max": 6,
      "status": "Partial",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $48,190 vs realized price $51,370",
+     "reading": "Price $48,182 vs realized price $51,370",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -408,8 +408,8 @@
   {
    "asset": "Gold",
    "name": "Gold",
-   "unit": "COMEX gold, $/oz",
-   "price": 3807.3999,
+   "unit": "gold, $/oz",
+   "price": 3808.6001,
    "price_date": "2026-12-10",
    "peak": 5586.2002,
    "peak_date": "2026-01-29",
@@ -480,7 +480,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Below the 38.2% retracement of the 2015–2026 bull",
-     "reading": "38.2% retracement $3,852; price $3,807",
+     "reading": "38.2% retracement $3,852; price $3,809",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -506,7 +506,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Major support broke intraday, then was reclaimed",
-     "reading": "60-day low $3,425 (Nov 25) vs support $3,500; price $3,807",
+     "reading": "60-day low $3,425 (Nov 25) vs support $3,500; price $3,809",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -519,7 +519,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Daily RSI ≤ 30 in the last 30 days",
-     "reading": "Lowest daily RSI in 30 days: 22; now 49",
+     "reading": "Lowest daily RSI in 30 days: 22; now 50",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -610,7 +610,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "US dollar rolling over (half if ≥ 1.5% off its high)",
-     "reading": "DXY 104.78, −0% from its 52-week high (105.04); 50-day 102.89",
+     "reading": "DXY 104.78, −0.2% from its 52-week high (105.04); 50-day 102.89",
      "points": 0,
      "max": 4,
      "status": "Not yet",
@@ -636,7 +636,7 @@
      "cat": "capitulation",
      "category": "Capitulation & volume",
      "criterion": "Failed breakdown at major support",
-     "reading": "60-day low $3,425 (Nov 25) vs support $3,500; price $3,807",
+     "reading": "60-day low $3,425 (Nov 25) vs support $3,500; price $3,809",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -701,7 +701,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Reclaim the 50-day SMA",
-     "reading": "Price $3,807 vs 50-day SMA $3,950",
+     "reading": "Price $3,809 vs 50-day SMA $3,950",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -743,7 +743,7 @@
   {
    "asset": "Silver",
    "name": "Silver",
-   "unit": "COMEX silver, $/oz",
+   "unit": "silver, $/oz",
    "price": 45.89,
    "price_date": "2026-12-10",
    "peak": 121.3,
@@ -945,7 +945,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "US dollar rolling over (half if ≥ 1.5% off its high)",
-     "reading": "DXY 104.78, −0% from its 52-week high (105.04); 50-day 102.89",
+     "reading": "DXY 104.78, −0.2% from its 52-week high (105.04); 50-day 102.89",
      "points": 0,
      "max": 4,
      "status": "Not yet",
@@ -1079,7 +1079,7 @@
    "asset": "Oil",
    "name": "Crude oil",
    "unit": "WTI, $/bbl",
-   "price": 82.27,
+   "price": 82.2,
    "price_date": "2026-12-10",
    "peak": 126.1,
    "peak_date": "2026-04-29",
@@ -1137,7 +1137,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "WTI at or below US shale new-well breakeven",
-     "reading": "WTI $82.27 vs new-well breakeven $66.00 (+25%)",
+     "reading": "WTI $82.20 vs new-well breakeven $66.00 (+25%)",
      "points": 0,
      "max": 10,
      "status": "Not yet",
@@ -1345,7 +1345,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Reclaim the 200-day SMA",
-     "reading": "Price $82.27 vs 200-day SMA $89.50",
+     "reading": "Price $82.20 vs 200-day SMA $89.50",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 48189.805
+   "price": 48181.765
   },
   {
    "source": "alternative.me:fng",
@@ -1415,7 +1415,7 @@
    "ok": true,
    "rows": 5017,
    "latest": "2026-12-10",
-   "last_close": 3807.3999
+   "last_close": 3808.6001
   },
   {
    "source": "yahoo:SI=F",
@@ -1429,7 +1429,7 @@
    "ok": true,
    "rows": 5017,
    "latest": "2026-12-10",
-   "last_close": 82.27
+   "last_close": 82.2
   },
   {
    "source": "yahoo:BZ=F",
@@ -1443,7 +1443,7 @@
    "ok": true,
    "rows": 5019,
    "latest": "2026-12-10",
-   "last_close": 104.784
+   "last_close": 104.782
   },
   {
    "source": "cftc:gold",
