@@ -275,8 +275,10 @@ def months_between(a: dt.date, b: dt.date):
 
 
 def peak(bars, since=None):
+    """Highest intraday high (how record highs are quoted). Returned as a Bar whose .c is that high."""
     pool = [b for b in bars if since is None or b.d >= since]
-    return max(pool, key=lambda b: b.c)
+    b = max(pool, key=lambda b: b.h)
+    return Bar(b.d, b.h, b.h, b.l)
 
 
 def higher_low(bars, ref_peak: Bar):
