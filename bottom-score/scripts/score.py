@@ -46,6 +46,8 @@ S = requests.Session()
 S.headers.update(UA)
 
 TODAY = dt.datetime.now(dt.timezone.utc).date()
+# History rows are labelled by the date in Jakarta (WIB, UTC+7): the 05:17 WIB run is "today" for the reader.
+RUN_DATE = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)).date()
 DIAG: list[dict] = []
 
 
@@ -968,7 +970,7 @@ def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     latest = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "date": str(TODAY),
+        "date": str(RUN_DATE),
         "zones": [{"min": t, "label": l} for t, l in ZONES],
         "categories": [{"cat": k, "label": l, "max": m} for k, l, m in CATS],
         "assets": assets,
@@ -984,7 +986,7 @@ def main():
             hist = json.load(open(hpath, encoding="utf-8"))
         except json.JSONDecodeError:
             hist = []
-    row = {"date": str(TODAY)}
+    row = {"date": str(RUN_DATE)}
     for a in assets:
         row[a["asset"]] = a["score"]
         row[a["asset"] + "_cats"] = {c["cat"]: c["points"] for c in a["categories"]}

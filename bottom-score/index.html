@@ -164,7 +164,7 @@ function renderHeader() {
   const g = new Date(DATA.generated_at);
   document.getElementById("upd").textContent =
     "Updated " + g.toLocaleString("en-GB", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"}) +
-    " · refreshes daily ~05:20 WIB";
+    " · refreshes daily from ~05:20 WIB (GitHub may run it later)";
   const A = DATA.assets.slice().sort((a, b) => b.score - a.score);
   const top = A[0], bot = A[A.length - 1];
   const rev = {};
