@@ -11,30 +11,30 @@
    "demand": 2,
    "reversal": 1
   },
-  "Gold": 10,
+  "Gold": 38,
   "Gold_cats": {
-   "valuation": 0,
-   "momentum": 0,
+   "valuation": 4,
+   "momentum": 16,
    "sentiment": 0,
-   "cycle": 0,
-   "capitulation": 4,
+   "cycle": 4,
+   "capitulation": 8,
    "demand": 6,
    "reversal": 0
   },
-  "Silver": 12,
+  "Silver": 62,
   "Silver_cats": {
-   "valuation": 0,
-   "momentum": 0,
+   "valuation": 17,
+   "momentum": 20,
    "sentiment": 8,
-   "cycle": 0,
-   "capitulation": 1,
+   "cycle": 4,
+   "capitulation": 8,
    "demand": 3,
-   "reversal": 0
+   "reversal": 2
   },
-  "Oil": 24,
+  "Oil": 36,
   "Oil_cats": {
    "valuation": 0,
-   "momentum": 0,
+   "momentum": 12,
    "sentiment": 10,
    "cycle": 2,
    "capitulation": 5,
