@@ -64,20 +64,20 @@
    "demand": 6,
    "reversal": 0
   },
-  "Silver": 65,
+  "Silver": 62,
   "Silver_cats": {
-   "valuation": 21,
+   "valuation": 17,
    "momentum": 20,
    "sentiment": 8,
    "cycle": 4,
    "capitulation": 8,
    "demand": 3,
-   "reversal": 1
+   "reversal": 2
   },
-  "Oil": 40,
+  "Oil": 51,
   "Oil_cats": {
-   "valuation": 4,
-   "momentum": 12,
+   "valuation": 11,
+   "momentum": 16,
    "sentiment": 10,
    "cycle": 2,
    "capitulation": 5,
