@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T11:53:14+00:00",
+ "generated_at": "2026-12-12T12:31:05+00:00",
  "date": "2026-12-12",
  "zones": [
   {
@@ -61,7 +61,7 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 47695.025,
+   "price": 47681.805,
    "price_date": "2026-12-12",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $47,695 vs LTH cost $47,600 (+0%)",
+     "reading": "Price $47,682 vs LTH cost $47,600 (+0%)",
      "points": 3,
      "max": 6,
      "status": "Partial",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $47,695 vs realized price $51,039",
+     "reading": "Price $47,682 vs realized price $51,039",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 47695.025
+   "price": 47681.805
   },
   {
    "source": "alternative.me:fng",
