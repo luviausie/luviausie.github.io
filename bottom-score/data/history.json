@@ -87,15 +87,15 @@
  },
  {
   "date": "2026-12-12",
-  "BTC": 83,
+  "BTC": 81,
   "BTC_cats": {
-   "valuation": 25,
+   "valuation": 22,
    "momentum": 20,
    "sentiment": 11,
    "cycle": 15,
    "capitulation": 10,
    "demand": 2,
-   "reversal": 0
+   "reversal": 1
   },
   "Gold": 53,
   "Gold_cats": {
@@ -107,13 +107,13 @@
    "demand": 6,
    "reversal": 0
   },
-  "Silver": 65,
+  "Silver": 61,
   "Silver_cats": {
    "valuation": 21,
    "momentum": 20,
    "sentiment": 8,
    "cycle": 4,
-   "capitulation": 8,
+   "capitulation": 4,
    "demand": 3,
    "reversal": 1
   },
