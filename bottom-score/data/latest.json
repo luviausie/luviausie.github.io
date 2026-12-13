@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T09:41:42+00:00",
+ "generated_at": "2026-12-13T10:20:14+00:00",
  "date": "2026-12-13",
  "zones": [
   {
@@ -61,12 +61,12 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 48221.565,
+   "price": 48025.22,
    "price_date": "2026-12-13",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
-   "from_peak_pct": -61.4,
+   "from_peak_pct": -61.5,
    "score": 81,
    "zone": "Strong bottom zone",
    "categories": [
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $48,222 vs LTH cost $47,600 (+1%)",
+     "reading": "Price $48,025 vs LTH cost $47,600 (+1%)",
      "points": 3,
      "max": 6,
      "status": "Partial",
@@ -197,7 +197,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-week MA",
-     "reading": "200-week MA $68,588; price −30%",
+     "reading": "200-week MA $68,587; price −30%",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -262,7 +262,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "Drawdown from ATH ≥ 60%",
-     "reading": "−66% at the cycle low; −61% now",
+     "reading": "−66% at the cycle low; −62% now",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $48,222 vs realized price $50,932",
+     "reading": "Price $48,025 vs realized price $50,932",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -379,7 +379,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Higher low confirmed above the cycle low (half if ≥ 10% off the low)",
-     "reading": "+13% above the $42,835 low (Dec 05); no confirmed higher low yet",
+     "reading": "+12% above the $42,835 low (Dec 05); no confirmed higher low yet",
      "points": 1,
      "max": 2,
      "status": "Partial",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 48221.565
+   "price": 48025.22
   },
   {
    "source": "alternative.me:fng",
