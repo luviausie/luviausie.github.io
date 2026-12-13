@@ -130,11 +130,11 @@
  },
  {
   "date": "2026-12-13",
-  "BTC": 81,
+  "BTC": 85,
   "BTC_cats": {
    "valuation": 22,
    "momentum": 20,
-   "sentiment": 11,
+   "sentiment": 15,
    "cycle": 15,
    "capitulation": 10,
    "demand": 2,

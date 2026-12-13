@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T10:20:14+00:00",
+ "generated_at": "2026-12-13T15:57:43+00:00",
  "date": "2026-12-13",
  "zones": [
   {
@@ -61,13 +61,13 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 48025.22,
+   "price": 47817.295,
    "price_date": "2026-12-13",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
-   "from_peak_pct": -61.5,
-   "score": 81,
+   "from_peak_pct": -61.7,
+   "score": 85,
    "zone": "Strong bottom zone",
    "categories": [
     {
@@ -85,7 +85,7 @@
     {
      "cat": "sentiment",
      "label": "Sentiment & positioning",
-     "points": 11,
+     "points": 15,
      "max": 15
     },
     {
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $48,025 vs LTH cost $47,600 (+1%)",
+     "reading": "Price $47,817 vs LTH cost $47,600 (+0%)",
      "points": 3,
      "max": 6,
      "status": "Partial",
@@ -171,7 +171,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Weekly RSI ≤ 30 in the last 4 weeks",
-     "reading": "Lowest weekly RSI in 4 weeks: 26; now 29",
+     "reading": "Lowest weekly RSI in 4 weeks: 26; now 28",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -184,7 +184,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Daily RSI ≤ 20 in the last 30 days",
-     "reading": "Lowest daily RSI in 30 days: 10; now 34",
+     "reading": "Lowest daily RSI in 30 days: 10; now 33",
      "points": 5,
      "max": 5,
      "status": "Yes",
@@ -197,7 +197,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-week MA",
-     "reading": "200-week MA $68,587; price −30%",
+     "reading": "200-week MA $68,586; price −30%",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -223,10 +223,10 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Perp funding ≤ 0.005% per 8h (no crowded longs)",
-     "reading": "24h avg +0.0076% per 8h (Hyperliquid)",
-     "points": 0,
+     "reading": "24h avg +0.0044% per 8h (Hyperliquid)",
+     "points": 4,
      "max": 4,
-     "status": "Not yet",
+     "status": "Yes",
      "kind": "auto",
      "source": "Hyperliquid",
      "as_of": null
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $48,025 vs realized price $50,932",
+     "reading": "Price $47,817 vs realized price $50,932",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 48025.22
+   "price": 47817.295
   },
   {
    "source": "alternative.me:fng",
@@ -1408,7 +1408,7 @@
    "source": "hyperliquid:funding",
    "ok": true,
    "hours": 24,
-   "pct_8h": 0.0076
+   "pct_8h": 0.00441
   },
   {
    "source": "yahoo:GC=F",
