@@ -216,20 +216,20 @@
  },
  {
   "date": "2026-12-15",
-  "BTC": 83,
+  "BTC": 87,
   "BTC_cats": {
    "valuation": 25,
    "momentum": 20,
-   "sentiment": 11,
+   "sentiment": 15,
    "cycle": 15,
    "capitulation": 10,
    "demand": 2,
    "reversal": 0
   },
-  "Gold": 60,
+  "Gold": 53,
   "Gold_cats": {
-   "valuation": 22,
-   "momentum": 20,
+   "valuation": 19,
+   "momentum": 16,
    "sentiment": 0,
    "cycle": 4,
    "capitulation": 8,
@@ -246,9 +246,9 @@
    "demand": 3,
    "reversal": 0
   },
-  "Oil": 44,
+  "Oil": 55,
   "Oil_cats": {
-   "valuation": 4,
+   "valuation": 15,
    "momentum": 16,
    "sentiment": 10,
    "cycle": 2,
