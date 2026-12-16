@@ -269,9 +269,9 @@
    "demand": 2,
    "reversal": 0
   },
-  "Gold": 53,
+  "Gold": 56,
   "Gold_cats": {
-   "valuation": 19,
+   "valuation": 22,
    "momentum": 16,
    "sentiment": 0,
    "cycle": 4,
@@ -289,9 +289,9 @@
    "demand": 3,
    "reversal": 0
   },
-  "Oil": 55,
+  "Oil": 51,
   "Oil_cats": {
-   "valuation": 15,
+   "valuation": 11,
    "momentum": 16,
    "sentiment": 10,
    "cycle": 2,
