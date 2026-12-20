@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T01:00:29+00:00",
+ "generated_at": "2026-12-20T02:26:04+00:00",
  "date": "2026-12-20",
  "zones": [
   {
@@ -61,12 +61,12 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 46945.6,
+   "price": 46704.85,
    "price_date": "2026-12-20",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
-   "from_peak_pct": -62.4,
+   "from_peak_pct": -62.6,
    "score": 77,
    "zone": "Bottom forming",
    "categories": [
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $46,946 vs LTH cost $47,600 (−1%)",
+     "reading": "Price $46,705 vs LTH cost $47,600 (−2%)",
      "points": 6,
      "max": 6,
      "status": "Yes",
@@ -184,7 +184,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Daily RSI ≤ 20 in the last 30 days",
-     "reading": "Lowest daily RSI in 30 days: 10; now 38",
+     "reading": "Lowest daily RSI in 30 days: 10; now 37",
      "points": 5,
      "max": 5,
      "status": "Yes",
@@ -197,7 +197,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-week MA",
-     "reading": "200-week MA $68,698; price −32%",
+     "reading": "200-week MA $68,697; price −32%",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -262,7 +262,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "Drawdown from ATH ≥ 60%",
-     "reading": "−66% at the cycle low; −62% now",
+     "reading": "−66% at the cycle low; −63% now",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $46,946 vs realized price $49,774",
+     "reading": "Price $46,705 vs realized price $49,774",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 46945.6
+   "price": 46704.85
   },
   {
    "source": "alternative.me:fng",
