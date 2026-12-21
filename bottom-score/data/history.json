@@ -474,11 +474,11 @@
  },
  {
   "date": "2026-12-21",
-  "BTC": 75,
+  "BTC": 79,
   "BTC_cats": {
    "valuation": 25,
    "momentum": 20,
-   "sentiment": 3,
+   "sentiment": 7,
    "cycle": 15,
    "capitulation": 10,
    "demand": 2,
@@ -504,10 +504,10 @@
    "demand": 3,
    "reversal": 1
   },
-  "Oil": 40,
+  "Oil": 44,
   "Oil_cats": {
    "valuation": 4,
-   "momentum": 12,
+   "momentum": 16,
    "sentiment": 10,
    "cycle": 2,
    "capitulation": 5,
