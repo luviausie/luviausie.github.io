@@ -613,10 +613,10 @@
    "demand": 2,
    "reversal": 2
   },
-  "Gold": 60,
+  "Gold": 56,
   "Gold_cats": {
    "valuation": 22,
-   "momentum": 20,
+   "momentum": 16,
    "sentiment": 0,
    "cycle": 4,
    "capitulation": 8,
