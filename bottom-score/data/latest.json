@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T03:26:35+00:00",
+ "generated_at": "2026-12-25T08:58:51+00:00",
  "date": "2026-12-25",
  "zones": [
   {
@@ -61,19 +61,19 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 49302.78,
+   "price": 50070.84,
    "price_date": "2026-12-25",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
-   "from_peak_pct": -60.5,
-   "score": 74,
+   "from_peak_pct": -59.9,
+   "score": 73,
    "zone": "Bottom forming",
    "categories": [
     {
      "cat": "valuation",
      "label": "Valuation",
-     "points": 22,
+     "points": 19,
      "max": 25
     },
     {
@@ -109,7 +109,7 @@
     {
      "cat": "reversal",
      "label": "Reversal confirmation",
-     "points": 2,
+     "points": 4,
      "max": 5
     }
    ],
@@ -145,10 +145,10 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $49,303 vs LTH cost $47,600 (+4%)",
-     "points": 3,
+     "reading": "Price $50,071 vs LTH cost $47,600 (+5%)",
+     "points": 0,
      "max": 6,
-     "status": "Partial",
+     "status": "Not yet",
      "kind": "hybrid",
      "source": "Price: Coinbase · LTH cost: manual",
      "as_of": "2026-12-09"
@@ -158,7 +158,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Short-term-holder MVRV ≤ 0.85",
-     "reading": "STH cost $64,100 → STH MVRV ≈ 0.77",
+     "reading": "STH cost $64,100 → STH MVRV ≈ 0.78",
      "points": 5,
      "max": 5,
      "status": "Yes",
@@ -171,7 +171,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Weekly RSI ≤ 30 in the last 4 weeks",
-     "reading": "Lowest weekly RSI in 4 weeks: 26; now 32",
+     "reading": "Lowest weekly RSI in 4 weeks: 26; now 33",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -184,7 +184,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Daily RSI ≤ 20 in the last 30 days",
-     "reading": "Lowest daily RSI in 30 days: 10; now 48",
+     "reading": "Lowest daily RSI in 30 days: 10; now 50",
      "points": 5,
      "max": 5,
      "status": "Yes",
@@ -197,7 +197,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-week MA",
-     "reading": "200-week MA $68,823; price −28%",
+     "reading": "200-week MA $68,827; price −27%",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -223,7 +223,7 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Perp funding ≤ 0.005% per 8h (no crowded longs)",
-     "reading": "24h avg +0.0099% per 8h (Hyperliquid)",
+     "reading": "24h avg +0.0098% per 8h (Hyperliquid)",
      "points": 0,
      "max": 4,
      "status": "Not yet",
@@ -262,7 +262,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "Drawdown from ATH ≥ 60%",
-     "reading": "−66% at the cycle low; −61% now",
+     "reading": "−66% at the cycle low; −60% now",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -366,10 +366,10 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $49,303 vs realized price $49,448",
-     "points": 0,
+     "reading": "Price $50,071 vs realized price $49,448",
+     "points": 2,
      "max": 2,
-     "status": "Not yet",
+     "status": "Yes",
      "kind": "auto",
      "source": "Coin Metrics",
      "as_of": null
@@ -744,12 +744,12 @@
    "asset": "Silver",
    "name": "Silver",
    "unit": "silver, $/oz",
-   "price": 42.753,
+   "price": 42.424,
    "price_date": "2026-12-24",
    "peak": 121.3,
    "peak_date": "2026-01-29",
    "peak_label": "All-time high",
-   "from_peak_pct": -64.8,
+   "from_peak_pct": -65.0,
    "score": 58,
    "zone": "Early signs",
    "categories": [
@@ -815,7 +815,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Within 10% of the 200-week SMA (partial if within 20%)",
-     "reading": "200-week MA $40.27; price +6%",
+     "reading": "200-week MA $40.27; price +5%",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -828,7 +828,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Gold/silver ratio ≥ 80 (silver cheap vs gold)",
-     "reading": "Gold/silver ratio 85.3",
+     "reading": "Gold/silver ratio 86.0",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -841,7 +841,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Gold/silver ratio ≥ 90 (extreme)",
-     "reading": "Gold/silver ratio 85.3",
+     "reading": "Gold/silver ratio 86.0",
      "points": 0,
      "max": 4,
      "status": "Not yet",
@@ -854,7 +854,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Daily RSI ≤ 30 in the last 30 days",
-     "reading": "Lowest daily RSI in 30 days: 22; now 45",
+     "reading": "Lowest daily RSI in 30 days: 22; now 43",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -867,7 +867,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-day SMA",
-     "reading": "200-day SMA $62.92; price −32%",
+     "reading": "200-day SMA $62.91; price −33%",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -880,7 +880,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Six-month decline ≥ 30%",
-     "reading": "$59.22 (Jun 25) → $42.75 = −28%",
+     "reading": "$59.22 (Jun 25) → $42.42 = −28%",
      "points": 0,
      "max": 6,
      "status": "Not yet",
@@ -971,7 +971,7 @@
      "cat": "capitulation",
      "category": "Capitulation & volume",
      "criterion": "Undercut the 200-week SMA, then reclaimed it",
-     "reading": "60-day low $40.05 (Nov 25) vs 200-week SMA $40.27; price $42.75",
+     "reading": "60-day low $40.05 (Nov 25) vs 200-week SMA $40.27; price $42.42",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -1036,7 +1036,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Reclaim the 50-day SMA",
-     "reading": "Price $42.75 vs 50-day SMA $47.66",
+     "reading": "Price $42.42 vs 50-day SMA $47.66",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1049,7 +1049,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Higher low confirmed above the correction low (half if ≥ 10% off the low)",
-     "reading": "+7% above the $40.05 low (Nov 25); no higher low yet",
+     "reading": "+6% above the $40.05 low (Nov 25); no higher low yet",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1084,7 +1084,7 @@
    "peak": 126.1,
    "peak_date": "2026-04-29",
    "peak_label": "Brent 52-week high",
-   "from_peak_pct": -30.0,
+   "from_peak_pct": -28.0,
    "score": 40,
    "zone": "No bottom signal",
    "categories": [
@@ -1150,7 +1150,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Brent ≥ 35% below its 52-week high (partial if ≥ 25%)",
-     "reading": "Brent 52-week high $126.10 (Apr 29) → $88.22 = −30%",
+     "reading": "Brent 52-week high $126.10 (Apr 29) → $90.80 = −28%",
      "points": 4,
      "max": 8,
      "status": "Partial",
@@ -1163,7 +1163,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Brent at or below 2027 consensus forecasts",
-     "reading": "Brent $88.22 vs 2027 consensus $85.00",
+     "reading": "Brent $90.80 vs 2027 consensus $85.00",
      "points": 0,
      "max": 7,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 49302.78
+   "price": 50070.84
   },
   {
    "source": "alternative.me:fng",
@@ -1408,7 +1408,7 @@
    "source": "hyperliquid:funding",
    "ok": true,
    "hours": 24,
-   "pct_8h": 0.00987
+   "pct_8h": 0.00979
   },
   {
    "source": "yahoo:GC=F",
@@ -1422,7 +1422,7 @@
    "ok": true,
    "rows": 5026,
    "latest": "2026-12-24",
-   "last_close": 42.753
+   "last_close": 42.424
   },
   {
    "source": "yahoo:CL=F",
@@ -1436,14 +1436,14 @@
    "ok": true,
    "rows": 4831,
    "latest": "2026-12-24",
-   "last_close": 88.22
+   "last_close": 90.8
   },
   {
    "source": "yahoo:DX-Y.NYB",
    "ok": true,
    "rows": 5029,
    "latest": "2026-12-24",
-   "last_close": 106.064
+   "last_close": 106.06
   },
   {
    "source": "cftc:gold",
