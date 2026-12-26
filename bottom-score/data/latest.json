@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T08:58:51+00:00",
- "date": "2026-12-25",
+ "generated_at": "2026-12-26T02:22:03+00:00",
+ "date": "2026-12-26",
  "zones": [
   {
    "min": 80,
@@ -61,19 +61,19 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 50070.84,
-   "price_date": "2026-12-25",
+   "price": 50003.47,
+   "price_date": "2026-12-26",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
    "from_peak_pct": -59.9,
-   "score": 73,
-   "zone": "Bottom forming",
+   "score": 59,
+   "zone": "Early signs",
    "categories": [
     {
      "cat": "valuation",
      "label": "Valuation",
-     "points": 19,
+     "points": 5,
      "max": 25
     },
     {
@@ -119,10 +119,10 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "MVRV below 1 (price under realized price)",
-     "reading": "MVRV 1.00 on Dec 24; realized price ≈ $49,448",
-     "points": 8,
+     "reading": "MVRV 1.01 on Dec 25; realized price ≈ $49,442",
+     "points": 0,
      "max": 8,
-     "status": "Yes",
+     "status": "Not yet",
      "kind": "auto",
      "source": "Coin Metrics",
      "as_of": null
@@ -132,10 +132,10 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "MVRV Z-score at or below 0",
-     "reading": "MVRV Z-score −0.01",
-     "points": 6,
+     "reading": "MVRV Z-score +0.01",
+     "points": 0,
      "max": 6,
-     "status": "Yes",
+     "status": "Not yet",
      "kind": "auto",
      "source": "Coin Metrics",
      "as_of": null
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $50,071 vs LTH cost $47,600 (+5%)",
+     "reading": "Price $50,003 vs LTH cost $47,600 (+5%)",
      "points": 0,
      "max": 6,
      "status": "Not yet",
@@ -223,7 +223,7 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Perp funding ≤ 0.005% per 8h (no crowded longs)",
-     "reading": "24h avg +0.0098% per 8h (Hyperliquid)",
+     "reading": "24h avg +0.0089% per 8h (Hyperliquid)",
      "points": 0,
      "max": 4,
      "status": "Not yet",
@@ -249,7 +249,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "11–15 months after the cycle all-time high",
-     "reading": "ATH $124,824 on Oct 06 2025 → 14.6 months",
+     "reading": "ATH $124,824 on Oct 06 2025 → 14.7 months",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $50,071 vs realized price $49,448",
+     "reading": "Price $50,003 vs realized price $49,442",
      "points": 2,
      "max": 2,
      "status": "Yes",
@@ -597,7 +597,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "Correction at least 9 months old",
-     "reading": "Peak Jan 29 2026 → 10.8 months",
+     "reading": "Peak Jan 29 2026 → 10.9 months",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -932,7 +932,7 @@
      "cat": "cycle",
      "category": "Cycle timing",
      "criterion": "Correction at least 9 months old",
-     "reading": "Peak Jan 29 2026 → 10.8 months",
+     "reading": "Peak Jan 29 2026 → 10.9 months",
      "points": 4,
      "max": 4,
      "status": "Yes",
@@ -1390,13 +1390,13 @@
    "source": "coinmetrics",
    "ok": true,
    "metrics": "PriceUSD,CapMrktCurUSD,CapMVRVCur",
-   "rows": 6004,
-   "latest": "2026-12-24"
+   "rows": 6005,
+   "latest": "2026-12-25"
   },
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 50070.84
+   "price": 50003.47
   },
   {
    "source": "alternative.me:fng",
@@ -1408,7 +1408,7 @@
    "source": "hyperliquid:funding",
    "ok": true,
    "hours": 24,
-   "pct_8h": 0.00979
+   "pct_8h": 0.00892
   },
   {
    "source": "yahoo:GC=F",

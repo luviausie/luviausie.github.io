@@ -686,5 +686,48 @@
    "demand": 7,
    "reversal": 0
   }
+ },
+ {
+  "date": "2026-12-26",
+  "BTC": 59,
+  "BTC_cats": {
+   "valuation": 5,
+   "momentum": 20,
+   "sentiment": 3,
+   "cycle": 15,
+   "capitulation": 10,
+   "demand": 2,
+   "reversal": 4
+  },
+  "Gold": 56,
+  "Gold_cats": {
+   "valuation": 22,
+   "momentum": 16,
+   "sentiment": 0,
+   "cycle": 4,
+   "capitulation": 8,
+   "demand": 6,
+   "reversal": 0
+  },
+  "Silver": 58,
+  "Silver_cats": {
+   "valuation": 21,
+   "momentum": 14,
+   "sentiment": 8,
+   "cycle": 4,
+   "capitulation": 8,
+   "demand": 3,
+   "reversal": 0
+  },
+  "Oil": 40,
+  "Oil_cats": {
+   "valuation": 4,
+   "momentum": 12,
+   "sentiment": 10,
+   "cycle": 2,
+   "capitulation": 5,
+   "demand": 7,
+   "reversal": 0
+  }
  }
 ]
