@@ -689,15 +689,15 @@
  },
  {
   "date": "2026-12-26",
-  "BTC": 59,
+  "BTC": 60,
   "BTC_cats": {
-   "valuation": 5,
+   "valuation": 8,
    "momentum": 20,
    "sentiment": 3,
    "cycle": 15,
    "capitulation": 10,
    "demand": 2,
-   "reversal": 4
+   "reversal": 2
   },
   "Gold": 56,
   "Gold_cats": {
