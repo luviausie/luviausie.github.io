@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T02:45:39+00:00",
+ "generated_at": "2027-01-01T04:07:13+00:00",
  "date": "2027-01-01",
  "zones": [
   {
@@ -61,19 +61,19 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 49235.02,
+   "price": 49152.95,
    "price_date": "2027-01-01",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
    "from_peak_pct": -60.6,
-   "score": 60,
-   "zone": "Early signs",
+   "score": 74,
+   "zone": "Bottom forming",
    "categories": [
     {
      "cat": "valuation",
      "label": "Valuation",
-     "points": 8,
+     "points": 22,
      "max": 25
     },
     {
@@ -119,10 +119,10 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "MVRV below 1 (price under realized price)",
-     "reading": "MVRV 1.01 on Dec 30; realized price ≈ $49,295",
-     "points": 0,
+     "reading": "MVRV 1.00 on Dec 31; realized price ≈ $49,264",
+     "points": 8,
      "max": 8,
-     "status": "Not yet",
+     "status": "Yes",
      "kind": "auto",
      "source": "Coin Metrics",
      "as_of": null
@@ -132,10 +132,10 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "MVRV Z-score at or below 0",
-     "reading": "MVRV Z-score +0.02",
-     "points": 0,
+     "reading": "MVRV Z-score −0.00",
+     "points": 6,
      "max": 6,
-     "status": "Not yet",
+     "status": "Yes",
      "kind": "auto",
      "source": "Coin Metrics",
      "as_of": null
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $49,235 vs LTH cost $47,600 (+3%)",
+     "reading": "Price $49,153 vs LTH cost $47,600 (+3%)",
      "points": 3,
      "max": 6,
      "status": "Partial",
@@ -171,7 +171,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Weekly RSI ≤ 30 in the last 4 weeks",
-     "reading": "Lowest weekly RSI in 4 weeks: 27; now 32",
+     "reading": "Lowest weekly RSI in 4 weeks: 27; now 31",
      "points": 7,
      "max": 7,
      "status": "Yes",
@@ -197,7 +197,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-week MA",
-     "reading": "200-week MA $68,957; price −29%",
+     "reading": "200-week MA $68,956; price −29%",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $49,235 vs realized price $49,295",
+     "reading": "Price $49,153 vs realized price $49,264",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -558,7 +558,7 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Managed-money net long in the bottom 10% of its 3-year range",
-     "reading": "104,473 net on Dec 28 = 38% of its 3-year range",
+     "reading": "No data this run",
      "points": 0,
      "max": 8,
      "status": "Not yet",
@@ -571,7 +571,7 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Managed money flipped net short",
-     "reading": "Managed money net long 104,473 contracts on Dec 28",
+     "reading": "No data this run",
      "points": 0,
      "max": 7,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 49235.02
+   "price": 49152.95
   },
   {
    "source": "alternative.me:fng",
@@ -1447,10 +1447,8 @@
   },
   {
    "source": "cftc:gold",
-   "ok": true,
-   "rows": 1074,
-   "latest": "2026-12-28",
-   "net": 104473
+   "ok": false,
+   "error": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='publicreporting.cftc.gov', port=443): Read timed out. (read timeout=40)\"))"
   },
   {
    "source": "cftc:silver",
