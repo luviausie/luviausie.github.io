@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T03:43:55+00:00",
+ "generated_at": "2027-01-02T09:06:48+00:00",
  "date": "2027-01-02",
  "zones": [
   {
@@ -61,14 +61,14 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 47279.37,
+   "price": 46934.74,
    "price_date": "2027-01-02",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
-   "from_peak_pct": -62.1,
-   "score": 77,
-   "zone": "Bottom forming",
+   "from_peak_pct": -62.4,
+   "score": 81,
+   "zone": "Strong bottom zone",
    "categories": [
     {
      "cat": "valuation",
@@ -85,7 +85,7 @@
     {
      "cat": "sentiment",
      "label": "Sentiment & positioning",
-     "points": 3,
+     "points": 7,
      "max": 15
     },
     {
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $47,279 vs LTH cost $47,600 (−1%)",
+     "reading": "Price $46,935 vs LTH cost $47,600 (−1%)",
      "points": 6,
      "max": 6,
      "status": "Yes",
@@ -158,7 +158,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Short-term-holder MVRV ≤ 0.85",
-     "reading": "STH cost $64,100 → STH MVRV ≈ 0.74",
+     "reading": "STH cost $64,100 → STH MVRV ≈ 0.73",
      "points": 5,
      "max": 5,
      "status": "Yes",
@@ -184,7 +184,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Daily RSI ≤ 20 in the last 30 days",
-     "reading": "Lowest daily RSI in 30 days: 10; now 43",
+     "reading": "Lowest daily RSI in 30 days: 10; now 42",
      "points": 5,
      "max": 5,
      "status": "Yes",
@@ -197,7 +197,7 @@
      "cat": "momentum",
      "category": "Technical momentum",
      "criterion": "Price ≥ 25% below the 200-week MA",
-     "reading": "200-week MA $68,947; price −31%",
+     "reading": "200-week MA $68,945; price −32%",
      "points": 8,
      "max": 8,
      "status": "Yes",
@@ -223,10 +223,10 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Perp funding ≤ 0.005% per 8h (no crowded longs)",
-     "reading": "24h avg +0.0051% per 8h (Hyperliquid)",
-     "points": 0,
+     "reading": "24h avg +0.0039% per 8h (Hyperliquid)",
+     "points": 4,
      "max": 4,
-     "status": "Not yet",
+     "status": "Yes",
      "kind": "auto",
      "source": "Hyperliquid",
      "as_of": null
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $47,279 vs realized price $49,248",
+     "reading": "Price $46,935 vs realized price $49,248",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 47279.37
+   "price": 46934.74
   },
   {
    "source": "alternative.me:fng",
@@ -1408,7 +1408,7 @@
    "source": "hyperliquid:funding",
    "ok": true,
    "hours": 24,
-   "pct_8h": 0.00509
+   "pct_8h": 0.00391
   },
   {
    "source": "yahoo:GC=F",
