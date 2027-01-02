@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T02:42:39+00:00",
+ "generated_at": "2027-01-02T03:43:55+00:00",
  "date": "2027-01-02",
  "zones": [
   {
@@ -61,12 +61,12 @@
    "asset": "BTC",
    "name": "Bitcoin",
    "unit": "BTC/USD",
-   "price": 47236.26,
+   "price": 47279.37,
    "price_date": "2027-01-02",
    "peak": 124824.4537,
    "peak_date": "2025-10-06",
    "peak_label": "All-time high",
-   "from_peak_pct": -62.2,
+   "from_peak_pct": -62.1,
    "score": 77,
    "zone": "Bottom forming",
    "categories": [
@@ -145,7 +145,7 @@
      "cat": "valuation",
      "category": "Valuation",
      "criterion": "Price at or below long-term-holder cost basis (half if within 5%)",
-     "reading": "Price $47,236 vs LTH cost $47,600 (−1%)",
+     "reading": "Price $47,279 vs LTH cost $47,600 (−1%)",
      "points": 6,
      "max": 6,
      "status": "Yes",
@@ -223,7 +223,7 @@
      "cat": "sentiment",
      "category": "Sentiment & positioning",
      "criterion": "Perp funding ≤ 0.005% per 8h (no crowded longs)",
-     "reading": "24h avg +0.0057% per 8h (Hyperliquid)",
+     "reading": "24h avg +0.0051% per 8h (Hyperliquid)",
      "points": 0,
      "max": 4,
      "status": "Not yet",
@@ -366,7 +366,7 @@
      "cat": "reversal",
      "category": "Reversal confirmation",
      "criterion": "Daily close back above realized price",
-     "reading": "Price $47,236 vs realized price $49,248",
+     "reading": "Price $47,279 vs realized price $49,248",
      "points": 0,
      "max": 2,
      "status": "Not yet",
@@ -1396,7 +1396,7 @@
   {
    "source": "coinbase:BTC-USD",
    "ok": true,
-   "price": 47236.26
+   "price": 47279.37
   },
   {
    "source": "alternative.me:fng",
@@ -1408,7 +1408,7 @@
    "source": "hyperliquid:funding",
    "ok": true,
    "hours": 24,
-   "pct_8h": 0.0057
+   "pct_8h": 0.00509
   },
   {
    "source": "yahoo:GC=F",
